@@ -59,6 +59,15 @@ function BioPage() {
         <p className="label-mono text-primary">My bio</p>
         <h1 className="mt-4 font-display text-4xl">Your page in the Rotation</h1>
 
+        <Field label="name">
+          <Input
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Your Name"
+            className="rounded-none"
+          />
+        </Field>
+
         <Field label="my city">
           <Input
             value={city}
