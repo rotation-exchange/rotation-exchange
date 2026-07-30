@@ -1,7 +1,21 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
 import logo from "@/assets/rotation-logo.png";
+import { useAuth } from "@/hooks/useAuth";
+import { supabase } from "@/integrations/supabase/client";
 
 export function SiteHeader() {
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+
+  const signOut = async () => {
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    await supabase.auth.signOut();
+    navigate({ to: "/auth", replace: true });
+  };
+
   return (
     <header className="border-b border-border">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
@@ -9,10 +23,15 @@ export function SiteHeader() {
           <img src={logo} alt="Rotation logo: a stack of vinyl records with a passport and ticket" width={40} height={40} className="h-10 w-10" />
           <span className="font-display text-xl font-bold tracking-tight">Rotation</span>
         </Link>
-        <nav className="label-mono flex gap-6 text-muted-foreground">
+        <nav className="label-mono flex flex-wrap gap-x-6 gap-y-2 text-muted-foreground">
           <Link to="/create" className="hover:text-primary">Create</Link>
           <Link to="/explore" className="hover:text-primary">Explore</Link>
           <Link to="/bio" className="hover:text-primary">My bio</Link>
+          {user ? (
+            <button onClick={signOut} className="hover:text-primary">Sign out</button>
+          ) : (
+            <Link to="/auth" className="hover:text-primary">Sign in</Link>
+          )}
         </nav>
       </div>
     </header>

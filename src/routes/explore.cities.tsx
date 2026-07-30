@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ProfileRow } from "@/components/ProfileCard";
 import { PROFILES, type Profile } from "@/lib/rotation-data";
+import { profilesQueryOptions } from "@/lib/profiles";
 
 export const Route = createFileRoute("/explore/cities")({
   head: () => ({
@@ -16,7 +18,10 @@ export const Route = createFileRoute("/explore/cities")({
 });
 
 function CitiesPage() {
-  const hosts = PROFILES.filter((p) => p.availability === "ready to host").sort((a, b) =>
+  const { data: profiles = PROFILES } = useQuery(profilesQueryOptions());
+  const hosts = profiles
+    .filter((p) => p.availability === "ready to host")
+    .sort((a, b) =>
     a.city.localeCompare(b.city),
   );
 

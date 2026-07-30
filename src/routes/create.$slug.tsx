@@ -1,20 +1,27 @@
-import { createFileRoute, notFound, Link } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { getProfile, DRAFT_INVITE, type Profile } from "@/lib/rotation-data";
+import { profileBySlugQueryOptions } from "@/lib/profiles";
 
 export const Route = createFileRoute("/create/$slug")({
-  loader: ({ params }): { profile: Profile } => {
-    const profile = getProfile(params.slug);
-    if (!profile) throw notFound();
-    return { profile };
-  },
+  loader: ({ params }): { profile: Profile | null } => ({
+    profile: getProfile(params.slug) ?? null,
+  }),
   head: ({ loaderData }) => {
-    if (!loaderData) {
-      return { meta: [{ title: "Profile unavailable — Rotation" }, { name: "robots", content: "noindex" }] };
+    if (!loaderData?.profile) {
+      return {
+        meta: [
+          { title: "Selector profile — Rotation" },
+          { name: "description", content: "A selector in the Rotation directory." },
+          { property: "og:title", content: "Selector profile — Rotation" },
+          { property: "og:description", content: "A selector in the Rotation directory." },
+        ],
+      };
     }
     const { profile } = loaderData;
     const title = `${profile.name}, ${profile.city} — Rotation`;
@@ -32,8 +39,30 @@ export const Route = createFileRoute("/create/$slug")({
 });
 
 function ProfilePage() {
-  const { profile } = Route.useLoaderData();
+  const { slug } = Route.useParams();
+  const { profile: staticProfile } = Route.useLoaderData();
+  const { data: dbProfile, isLoading } = useQuery({
+    ...profileBySlugQueryOptions(slug),
+    enabled: !staticProfile,
+  });
+  const profile = staticProfile ?? dbProfile ?? null;
   const [message, setMessage] = useState("");
+
+  if (!profile) {
+    return (
+      <div className="min-h-screen">
+        <SiteHeader />
+        <main className="mx-auto max-w-3xl px-6 py-16">
+          <p className="label-mono text-muted-foreground">
+            {isLoading ? "loading profile…" : "this profile is not in the Rotation"}
+          </p>
+          <Link to="/create" className="label-mono mt-6 block hover:text-primary">
+            ← all profiles
+          </Link>
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen">
@@ -43,6 +72,13 @@ function ProfilePage() {
           <Link to="/create" className="label-mono text-muted-foreground hover:text-primary">
             ← all profiles
           </Link>
+          {profile.photoUrl && (
+            <img
+              src={profile.photoUrl}
+              alt={`${profile.name}, selector in ${profile.city}`}
+              className="mt-8 h-40 w-40 object-cover"
+            />
+          )}
           <p className="label-mono mt-8 text-primary">
             {profile.city}, {profile.country}
           </p>

@@ -24,6 +24,7 @@ export type Profile = {
   mixes: { label: string; url: string }[];
   links: { label: string; url: string }[];
   availability: Availability;
+  photoUrl?: string | null;
 };
 
 export const PROFILES: Profile[] = [

@@ -1,13 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { TAGS } from "@/lib/rotation-data";
+import { myProfileQueryOptions, slugify } from "@/lib/profiles";
+import { useAuth } from "@/hooks/useAuth";
+import { supabase } from "@/integrations/supabase/client";
 
-export const Route = createFileRoute("/bio")({
+export const Route = createFileRoute("/_authenticated/bio")({
   head: () => ({
     meta: [
       { title: "My bio — Rotation" },
@@ -22,7 +26,7 @@ export const Route = createFileRoute("/bio")({
   component: BioPage,
 });
 
-type Mix = { url: string };
+type Item = { url: string };
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -34,23 +38,92 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 }
 
 function BioPage() {
+  const { user } = useAuth();
+  const queryClient = useQueryClient();
+  const { data: existing, isLoading } = useQuery(myProfileQueryOptions(user?.id));
+
   const [name, setName] = useState("");
   const [city, setCity] = useState("");
   const [about, setAbout] = useState("");
   const [photo, setPhoto] = useState<string | null>(null);
-  const [mixes, setMixes] = useState<Mix[]>([]);
-  const [links, setLinks] = useState<Mix[]>([]);
+  const [photoFile, setPhotoFile] = useState<File | null>(null);
+  const [mixes, setMixes] = useState<Item[]>([]);
+  const [links, setLinks] = useState<Item[]>([]);
   const [tags, setTags] = useState<string[]>([]);
+  const [saving, setSaving] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!existing) return;
+    setName(existing.name ?? "");
+    setCity([existing.city, existing.country].filter(Boolean).join(", "));
+    setAbout(existing.about ?? "");
+    setPhoto(existing.photo_url ?? null);
+    setMixes((existing.mixes ?? []).map((m) => ({ url: m.url })));
+    setLinks((existing.links ?? []).map((l) => ({ url: l.url })));
+    setTags(existing.tags ?? []);
+  }, [existing]);
 
   const toggleTag = (tag: string) =>
     setTags((prev) => (prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]));
 
   const update = (
-    setter: React.Dispatch<React.SetStateAction<Mix[]>>,
+    setter: React.Dispatch<React.SetStateAction<Item[]>>,
     index: number,
     value: string,
   ) => setter((prev) => prev.map((item, i) => (i === index ? { url: value } : item)));
+
+  const save = async () => {
+    if (!user) return;
+    if (!name.trim()) {
+      toast.error("Add your name first");
+      return;
+    }
+    setSaving(true);
+    try {
+      let photoUrl = existing?.photo_url ?? null;
+      if (photoFile) {
+        const ext = photoFile.name.split(".").pop() ?? "jpg";
+        const path = `${user.id}/photo-${Date.now()}.${ext}`;
+        const { error: uploadError } = await supabase.storage
+          .from("profile-photos")
+          .upload(path, photoFile, { upsert: true });
+        if (uploadError) throw uploadError;
+        const { data: signed } = await supabase.storage
+          .from("profile-photos")
+          .createSignedUrl(path, 60 * 60 * 24 * 365);
+        photoUrl = signed?.signedUrl ?? null;
+      }
+
+      const [cityName, ...rest] = city.split(",").map((s) => s.trim());
+      const payload = {
+        user_id: user.id,
+        slug: existing?.slug ?? `${slugify(name)}-${user.id.slice(0, 6)}`,
+        name: name.trim(),
+        city: cityName ?? "",
+        country: rest.join(", "),
+        about: about.trim(),
+        photo_url: photoUrl,
+        mixes: mixes.filter((m) => m.url.trim()).map((m) => ({ label: m.url, url: m.url })),
+        links: links.filter((l) => l.url.trim()).map((l) => ({ label: l.url, url: l.url })),
+        tags,
+      };
+
+      const { error } = await supabase
+        .from("profiles")
+        .upsert(payload as never, { onConflict: "user_id" });
+      if (error) throw error;
+
+      setPhotoFile(null);
+      await queryClient.invalidateQueries({ queryKey: ["my-profile"] });
+      await queryClient.invalidateQueries({ queryKey: ["profiles"] });
+      toast.success("Bio saved — it now shows up in the directory");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not save your bio");
+    } finally {
+      setSaving(false);
+    }
+  };
 
   return (
     <div className="min-h-screen">
@@ -58,6 +131,7 @@ function BioPage() {
       <main className="mx-auto max-w-2xl px-6 py-16">
         <p className="label-mono text-primary">My bio</p>
         <h1 className="mt-4 font-display text-4xl">Your page in the Rotation</h1>
+        {isLoading && <p className="label-mono mt-4 text-muted-foreground">loading your bio…</p>}
 
         <Field label="name">
           <Input
@@ -95,7 +169,10 @@ function BioPage() {
             className="hidden"
             onChange={(e) => {
               const file = e.target.files?.[0];
-              if (file) setPhoto(URL.createObjectURL(file));
+              if (file) {
+                setPhotoFile(file);
+                setPhoto(URL.createObjectURL(file));
+              }
             }}
           />
           <div className="flex items-center gap-4">
@@ -103,7 +180,7 @@ function BioPage() {
               Upload a photo
             </Button>
             {photo && (
-              <img src={photo} alt="Your uploaded profile" className="h-20 w-20 object-cover" />
+              <img src={photo} alt="Your profile" className="h-20 w-20 object-cover" />
             )}
           </div>
         </Field>
@@ -174,13 +251,8 @@ function BioPage() {
           </div>
         </Field>
 
-        <Button
-          variant="hero"
-          size="wide"
-          className="mt-8"
-          onClick={() => toast.success("Bio saved")}
-        >
-          Save bio
+        <Button variant="hero" size="wide" className="mt-8" disabled={saving} onClick={save}>
+          {saving ? "Saving…" : "Save bio"}
         </Button>
       </main>
     </div>

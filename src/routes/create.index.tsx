@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ProfileRow } from "@/components/ProfileCard";
 import { PROFILES } from "@/lib/rotation-data";
+import { profilesQueryOptions } from "@/lib/profiles";
 
 export const Route = createFileRoute("/create/")({
   head: () => ({
@@ -19,6 +21,8 @@ export const Route = createFileRoute("/create/")({
 });
 
 function CreatePage() {
+  const { data: profiles = PROFILES } = useQuery(profilesQueryOptions());
+
   return (
     <div className="min-h-screen">
       <SiteHeader />
@@ -29,7 +33,7 @@ function CreatePage() {
           Open a profile to read their bio and send an invite.
         </p>
         <div className="mt-10 border-t border-border">
-          {PROFILES.map((p) => (
+          {profiles.map((p) => (
             <ProfileRow key={p.slug} profile={p} />
           ))}
         </div>
