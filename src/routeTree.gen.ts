@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedAvailabilityRouteImport } from './routes/_authenticated/availability'
 import { Route as AuthenticatedBioRouteImport } from './routes/_authenticated/bio'
 import { Route as CreateIndexRouteImport } from './routes/create.index'
 import { Route as CreateSlugRouteImport } from './routes/create.$slug'
@@ -33,6 +34,12 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAvailabilityRoute =
+  AuthenticatedAvailabilityRouteImport.update({
+    id: '/availability',
+    path: '/availability',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedBioRoute = AuthenticatedBioRouteImport.update({
   id: '/bio',
   path: '/bio',
@@ -67,6 +74,7 @@ const ExploreDjsRoute = ExploreDjsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/availability': typeof AuthenticatedAvailabilityRoute
   '/bio': typeof AuthenticatedBioRoute
   '/create/$slug': typeof CreateSlugRoute
   '/explore/cities': typeof ExploreCitiesRoute
@@ -77,6 +85,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/availability': typeof AuthenticatedAvailabilityRoute
   '/bio': typeof AuthenticatedBioRoute
   '/create/$slug': typeof CreateSlugRoute
   '/explore/cities': typeof ExploreCitiesRoute
@@ -89,6 +98,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/_authenticated/availability': typeof AuthenticatedAvailabilityRoute
   '/_authenticated/bio': typeof AuthenticatedBioRoute
   '/create/$slug': typeof CreateSlugRoute
   '/explore/cities': typeof ExploreCitiesRoute
@@ -101,6 +111,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/availability'
     | '/bio'
     | '/create/$slug'
     | '/explore/cities'
@@ -111,6 +122,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/availability'
     | '/bio'
     | '/create/$slug'
     | '/explore/cities'
@@ -122,6 +134,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/_authenticated/availability'
     | '/_authenticated/bio'
     | '/create/$slug'
     | '/explore/cities'
@@ -163,6 +176,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/availability': {
+      id: '/_authenticated/availability'
+      path: '/availability'
+      fullPath: '/availability'
+      preLoaderRoute: typeof AuthenticatedAvailabilityRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/bio': {
       id: '/_authenticated/bio'
@@ -210,10 +230,12 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAvailabilityRoute: typeof AuthenticatedAvailabilityRoute
   AuthenticatedBioRoute: typeof AuthenticatedBioRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAvailabilityRoute: AuthenticatedAvailabilityRoute,
   AuthenticatedBioRoute: AuthenticatedBioRoute,
 }
 
