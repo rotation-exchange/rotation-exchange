@@ -16,7 +16,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Rotation — connecting local music scenes" },
       {
         property: "og:description",
-        content: "Invite a guest. Share your scene. Discover another.",
+        content: "Every Rotation begins in your own city. Invite a guest. Share your scene. Discover another.",
       },
     ],
   }),

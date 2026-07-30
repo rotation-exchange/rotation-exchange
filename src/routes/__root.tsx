@@ -78,20 +78,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Rotation — DJ exchange between local scenes" },
+      { title: "Rotation — connecting local music scenes" },
       {
         name: "description",
         content:
-          "Rotation connects people who create local music scenes. Invite a guest, share your scene, discover another.",
+          "Every Rotation begins in your own city. Invite a guest. Share your scene. Discover another.",
       },
-      { property: "og:title", content: "Rotation" },
+      { property: "og:title", content: "Rotation — connecting local music scenes" },
       {
         property: "og:description",
-        content: "Rotation connects people who create local music scenes.",
+        content: "Every Rotation begins in your own city. Invite a guest. Share your scene. Discover another.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "Rotation — connecting local music scenes" },
+      { name: "twitter:description", content: "Every Rotation begins in your own city. Invite a guest. Share your scene. Discover another." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/aa6d902b-6d26-4cc4-93d8-82f5d230e145/id-preview-861944a1--bf3f3734-154a-46ec-8ca0-0b5c2121b9a8.lovable.app-1785420441057.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/aa6d902b-6d26-4cc4-93d8-82f5d230e145/id-preview-861944a1--bf3f3734-154a-46ec-8ca0-0b5c2121b9a8.lovable.app-1785420441057.png" },
     ],
     links: [
       {
@@ -104,7 +108,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=JetBrains+Mono:wght@400;700&family=Work+Sans:ital,wght@0,300;0,400;0,600;1,400&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
   shellComponent: RootShell,
