@@ -1,0 +1,49 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { SiteHeader } from "@/components/SiteHeader";
+import { ProfileRow } from "@/components/ProfileCard";
+import { PROFILES, type Profile } from "@/lib/rotation-data";
+
+export const Route = createFileRoute("/explore/cities")({
+  head: () => ({
+    meta: [
+      { title: "Explore the city — Rotation" },
+      { name: "description", content: "Cities ready to host a guest selector, listed A to Z." },
+      { property: "og:title", content: "Explore the city — Rotation" },
+      { property: "og:description", content: "Cities ready to host, listed A to Z." },
+    ],
+  }),
+  component: CitiesPage,
+});
+
+function CitiesPage() {
+  const hosts = PROFILES.filter((p) => p.availability === "ready to host").sort((a, b) =>
+    a.city.localeCompare(b.city),
+  );
+
+  const byCity = hosts.reduce<Record<string, Profile[]>>((acc, p) => {
+    (acc[p.city] ||= []).push(p);
+    return acc;
+  }, {});
+
+  return (
+    <div className="min-h-screen">
+      <SiteHeader />
+      <main className="mx-auto max-w-3xl px-6 py-16">
+        <p className="label-mono text-primary">Explore the Scene</p>
+        <h1 className="mt-4 font-display text-4xl">Ready to host</h1>
+        <div className="mt-10 space-y-10">
+          {Object.entries(byCity).map(([city, profiles]) => (
+            <section key={city}>
+              <h2 className="label-mono border-b border-foreground pb-2 text-foreground">
+                {city}
+              </h2>
+              {profiles.map((p) => (
+                <ProfileRow key={p.slug} profile={p} />
+              ))}
+            </section>
+          ))}
+        </div>
+      </main>
+    </div>
+  );
+}

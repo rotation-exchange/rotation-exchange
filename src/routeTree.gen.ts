@@ -11,8 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AvailabilityRouteImport } from './routes/availability'
+import { Route as BioRouteImport } from './routes/bio'
 import { Route as CreateIndexRouteImport } from './routes/create.index'
 import { Route as CreateSlugRouteImport } from './routes/create.$slug'
+import { Route as ExploreIndexRouteImport } from './routes/explore.index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,6 +24,11 @@ const IndexRoute = IndexRouteImport.update({
 const AvailabilityRoute = AvailabilityRouteImport.update({
   id: '/availability',
   path: '/availability',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BioRoute = BioRouteImport.update({
+  id: '/bio',
+  path: '/bio',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CreateIndexRoute = CreateIndexRouteImport.update({
@@ -34,39 +41,60 @@ const CreateSlugRoute = CreateSlugRouteImport.update({
   path: '/create/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExploreIndexRoute = ExploreIndexRouteImport.update({
+  id: '/explore/',
+  path: '/explore/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/availability': typeof AvailabilityRoute
+  '/bio': typeof BioRoute
   '/create/$slug': typeof CreateSlugRoute
   '/create/': typeof CreateIndexRoute
+  '/explore/': typeof ExploreIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/availability': typeof AvailabilityRoute
+  '/bio': typeof BioRoute
   '/create/$slug': typeof CreateSlugRoute
   '/create': typeof CreateIndexRoute
+  '/explore': typeof ExploreIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/availability': typeof AvailabilityRoute
+  '/bio': typeof BioRoute
   '/create/$slug': typeof CreateSlugRoute
   '/create/': typeof CreateIndexRoute
+  '/explore/': typeof ExploreIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/availability' | '/create/$slug' | '/create/'
+  fullPaths:
+    '/' | '/availability' | '/bio' | '/create/$slug' | '/create/' | '/explore/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/availability' | '/create/$slug' | '/create'
-  id: '__root__' | '/' | '/availability' | '/create/$slug' | '/create/'
+  to: '/' | '/availability' | '/bio' | '/create/$slug' | '/create' | '/explore'
+  id:
+    | '__root__'
+    | '/'
+    | '/availability'
+    | '/bio'
+    | '/create/$slug'
+    | '/create/'
+    | '/explore/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AvailabilityRoute: typeof AvailabilityRoute
+  BioRoute: typeof BioRoute
   CreateSlugRoute: typeof CreateSlugRoute
   CreateIndexRoute: typeof CreateIndexRoute
+  ExploreIndexRoute: typeof ExploreIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -85,6 +113,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AvailabilityRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bio': {
+      id: '/bio'
+      path: '/bio'
+      fullPath: '/bio'
+      preLoaderRoute: typeof BioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/create/': {
       id: '/create/'
       path: '/create'
@@ -99,14 +134,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CreateSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/explore/': {
+      id: '/explore/'
+      path: '/explore'
+      fullPath: '/explore/'
+      preLoaderRoute: typeof ExploreIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AvailabilityRoute: AvailabilityRoute,
+  BioRoute: BioRoute,
   CreateSlugRoute: CreateSlugRoute,
   CreateIndexRoute: CreateIndexRoute,
+  ExploreIndexRoute: ExploreIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
