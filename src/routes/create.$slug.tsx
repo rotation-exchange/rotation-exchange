@@ -55,7 +55,7 @@ function ProfilePage() {
             <section className="mt-10">
               <h2 className="label-mono text-foreground">Mixes</h2>
               <ul className="mt-3">
-                {profile.mixes.map((m) => (
+                {profile.mixes.map((m: { label: string; url: string }) => (
                   <li key={m.url} className="border-b border-border py-3">
                     <a href={m.url} target="_blank" rel="noreferrer" className="hover:text-primary">
                       {m.label}
@@ -70,7 +70,7 @@ function ProfilePage() {
             <section className="mt-10">
               <h2 className="label-mono text-foreground">Links</h2>
               <ul className="mt-3">
-                {profile.links.map((l) => (
+                {profile.links.map((l: { label: string; url: string }) => (
                   <li key={l.url} className="border-b border-border py-3">
                     <a href={l.url} target="_blank" rel="noreferrer" className="hover:text-primary">
                       {l.label}
@@ -82,7 +82,7 @@ function ProfilePage() {
           )}
 
           <section className="mt-10 flex flex-wrap gap-2">
-            {profile.tags.map((t) => (
+            {profile.tags.map((t: string) => (
               <span key={t} className="label-mono border border-border px-3 py-1.5">
                 {t}
               </span>
