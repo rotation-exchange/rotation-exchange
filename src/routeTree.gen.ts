@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AvailabilityRouteImport } from './routes/availability'
+import { Route as BioRouteImport } from './routes/bio'
+import { Route as CreateIndexRouteImport } from './routes/create.index'
+import { Route as CreateSlugRouteImport } from './routes/create.$slug'
+import { Route as ExploreIndexRouteImport } from './routes/explore.index'
+import { Route as ExploreCitiesRouteImport } from './routes/explore.cities'
+import { Route as ExploreDjsRouteImport } from './routes/explore.djs'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AvailabilityRoute = AvailabilityRouteImport.update({
+  id: '/availability',
+  path: '/availability',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BioRoute = BioRouteImport.update({
+  id: '/bio',
+  path: '/bio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreateIndexRoute = CreateIndexRouteImport.update({
+  id: '/create/',
+  path: '/create/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreateSlugRoute = CreateSlugRouteImport.update({
+  id: '/create/$slug',
+  path: '/create/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExploreIndexRoute = ExploreIndexRouteImport.update({
+  id: '/explore/',
+  path: '/explore/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExploreCitiesRoute = ExploreCitiesRouteImport.update({
+  id: '/explore/cities',
+  path: '/explore/cities',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExploreDjsRoute = ExploreDjsRouteImport.update({
+  id: '/explore/djs',
+  path: '/explore/djs',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/availability': typeof AvailabilityRoute
+  '/bio': typeof BioRoute
+  '/create/$slug': typeof CreateSlugRoute
+  '/explore/cities': typeof ExploreCitiesRoute
+  '/explore/djs': typeof ExploreDjsRoute
+  '/create/': typeof CreateIndexRoute
+  '/explore/': typeof ExploreIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/availability': typeof AvailabilityRoute
+  '/bio': typeof BioRoute
+  '/create/$slug': typeof CreateSlugRoute
+  '/explore/cities': typeof ExploreCitiesRoute
+  '/explore/djs': typeof ExploreDjsRoute
+  '/create': typeof CreateIndexRoute
+  '/explore': typeof ExploreIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/availability': typeof AvailabilityRoute
+  '/bio': typeof BioRoute
+  '/create/$slug': typeof CreateSlugRoute
+  '/explore/cities': typeof ExploreCitiesRoute
+  '/explore/djs': typeof ExploreDjsRoute
+  '/create/': typeof CreateIndexRoute
+  '/explore/': typeof ExploreIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/availability'
+    | '/bio'
+    | '/create/$slug'
+    | '/explore/cities'
+    | '/explore/djs'
+    | '/create/'
+    | '/explore/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/availability'
+    | '/bio'
+    | '/create/$slug'
+    | '/explore/cities'
+    | '/explore/djs'
+    | '/create'
+    | '/explore'
+  id:
+    | '__root__'
+    | '/'
+    | '/availability'
+    | '/bio'
+    | '/create/$slug'
+    | '/explore/cities'
+    | '/explore/djs'
+    | '/create/'
+    | '/explore/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AvailabilityRoute: typeof AvailabilityRoute
+  BioRoute: typeof BioRoute
+  CreateSlugRoute: typeof CreateSlugRoute
+  ExploreCitiesRoute: typeof ExploreCitiesRoute
+  ExploreDjsRoute: typeof ExploreDjsRoute
+  CreateIndexRoute: typeof CreateIndexRoute
+  ExploreIndexRoute: typeof ExploreIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,22 +143,68 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/availability': {
+      id: '/availability'
+      path: '/availability'
+      fullPath: '/availability'
+      preLoaderRoute: typeof AvailabilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bio': {
+      id: '/bio'
+      path: '/bio'
+      fullPath: '/bio'
+      preLoaderRoute: typeof BioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/create/': {
+      id: '/create/'
+      path: '/create'
+      fullPath: '/create/'
+      preLoaderRoute: typeof CreateIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/create/$slug': {
+      id: '/create/$slug'
+      path: '/create/$slug'
+      fullPath: '/create/$slug'
+      preLoaderRoute: typeof CreateSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/explore/': {
+      id: '/explore/'
+      path: '/explore'
+      fullPath: '/explore/'
+      preLoaderRoute: typeof ExploreIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/explore/cities': {
+      id: '/explore/cities'
+      path: '/explore/cities'
+      fullPath: '/explore/cities'
+      preLoaderRoute: typeof ExploreCitiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/explore/djs': {
+      id: '/explore/djs'
+      path: '/explore/djs'
+      fullPath: '/explore/djs'
+      preLoaderRoute: typeof ExploreDjsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AvailabilityRoute: AvailabilityRoute,
+  BioRoute: BioRoute,
+  CreateSlugRoute: CreateSlugRoute,
+  ExploreCitiesRoute: ExploreCitiesRoute,
+  ExploreDjsRoute: ExploreDjsRoute,
+  CreateIndexRoute: CreateIndexRoute,
+  ExploreIndexRoute: ExploreIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
