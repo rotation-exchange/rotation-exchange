@@ -4,10 +4,10 @@ import { toast } from "sonner";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { getProfile, DRAFT_INVITE } from "@/lib/rotation-data";
+import { getProfile, DRAFT_INVITE, type Profile } from "@/lib/rotation-data";
 
 export const Route = createFileRoute("/create/$slug")({
-  loader: ({ params }) => {
+  loader: ({ params }): { profile: Profile } => {
     const profile = getProfile(params.slug);
     if (!profile) throw notFound();
     return { profile };
