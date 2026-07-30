@@ -34,6 +34,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 }
 
 function BioPage() {
+  const [name, setName] = useState("");
   const [city, setCity] = useState("");
   const [about, setAbout] = useState("");
   const [photo, setPhoto] = useState<string | null>(null);
