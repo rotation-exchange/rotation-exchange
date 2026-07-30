@@ -34,6 +34,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 }
 
 function BioPage() {
+  const [name, setName] = useState("");
   const [city, setCity] = useState("");
   const [about, setAbout] = useState("");
   const [photo, setPhoto] = useState<string | null>(null);
@@ -57,6 +58,15 @@ function BioPage() {
       <main className="mx-auto max-w-2xl px-6 py-16">
         <p className="label-mono text-primary">My bio</p>
         <h1 className="mt-4 font-display text-4xl">Your page in the Rotation</h1>
+
+        <Field label="name">
+          <Input
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Your Name"
+            className="rounded-none"
+          />
+        </Field>
 
         <Field label="my city">
           <Input
