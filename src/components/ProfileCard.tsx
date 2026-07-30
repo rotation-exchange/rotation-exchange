@@ -1,0 +1,17 @@
+import { Link } from "@tanstack/react-router";
+import type { Profile } from "@/lib/rotation-data";
+
+export function ProfileRow({ profile }: { profile: Profile }) {
+  return (
+    <Link
+      to="/create/$slug"
+      params={{ slug: profile.slug }}
+      className="group flex items-baseline justify-between gap-4 border-b border-border py-4 transition-colors hover:border-primary"
+    >
+      <span className="font-display text-lg group-hover:text-primary">{profile.name}</span>
+      <span className="label-mono text-muted-foreground">
+        {profile.city} · {profile.availability}
+      </span>
+    </Link>
+  );
+}
