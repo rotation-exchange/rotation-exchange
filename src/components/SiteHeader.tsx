@@ -1,13 +1,16 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import logo from "@/assets/rotation-logo.png";
 import { useAuth } from "@/hooks/useAuth";
+import { receivedInvitationsQueryOptions } from "@/lib/invitations";
 import { supabase } from "@/integrations/supabase/client";
 
 export function SiteHeader() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const { data: invitations = [] } = useQuery(receivedInvitationsQueryOptions(user?.id));
+  const unread = invitations.filter((i) => !i.read_at).length;
 
   const signOut = async () => {
     await queryClient.cancelQueries();
@@ -28,7 +31,17 @@ export function SiteHeader() {
           <Link to="/explore" className="hover:text-primary">Explore</Link>
           <Link to="/bio" className="hover:text-primary">My bio</Link>
           {user ? (
-            <button onClick={signOut} className="hover:text-primary">Sign out</button>
+            <>
+              <Link to="/invitations" className="relative hover:text-primary">
+                Invitations
+                {unread > 0 && (
+                  <span className="absolute -right-4 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
+                    {unread}
+                  </span>
+                )}
+              </Link>
+              <button onClick={signOut} className="hover:text-primary">Sign out</button>
+            </>
           ) : (
             <Link to="/auth" className="hover:text-primary">Sign in</Link>
           )}

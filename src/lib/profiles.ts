@@ -16,6 +16,7 @@ export type ProfileRow = {
   links: { label: string; url: string }[];
   tags: string[];
   availability: string;
+  availabilities: string[] | null;
 };
 
 export function slugify(value: string) {
@@ -31,6 +32,7 @@ export function slugify(value: string) {
 export function rowToProfile(row: ProfileRow): Profile {
   return {
     slug: row.slug,
+    userId: row.user_id,
     name: row.name || "Unnamed selector",
     city: row.city,
     country: row.country,
@@ -39,6 +41,9 @@ export function rowToProfile(row: ProfileRow): Profile {
     mixes: Array.isArray(row.mixes) ? row.mixes : [],
     links: Array.isArray(row.links) ? row.links : [],
     availability: (row.availability as Availability) ?? "ready to spin",
+    availabilities: (row.availabilities?.length
+      ? row.availabilities
+      : [row.availability]) as Availability[],
     photoUrl: row.photo_url,
   };
 }

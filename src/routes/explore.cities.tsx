@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ProfileRow } from "@/components/ProfileCard";
-import { PROFILES, type Profile } from "@/lib/rotation-data";
+import { PROFILES, isOpen, type Profile } from "@/lib/rotation-data";
 import { profilesQueryOptions } from "@/lib/profiles";
 
 export const Route = createFileRoute("/explore/cities")({
@@ -19,11 +19,7 @@ export const Route = createFileRoute("/explore/cities")({
 
 function CitiesPage() {
   const { data: profiles = PROFILES } = useQuery(profilesQueryOptions());
-  const hosts = profiles
-    .filter((p) => p.availability === "ready to host")
-    .sort((a, b) =>
-    a.city.localeCompare(b.city),
-  );
+  const hosts = profiles.filter(isOpen).sort((a, b) => a.city.localeCompare(b.city));
 
   const byCity = hosts.reduce<Record<string, Profile[]>>((acc, p) => {
     (acc[p.city] ||= []).push(p);
@@ -35,7 +31,7 @@ function CitiesPage() {
       <SiteHeader />
       <main className="mx-auto max-w-3xl px-6 py-16">
         <p className="label-mono text-primary">Explore the Scene</p>
-        <h1 className="mt-4 font-display text-4xl">Ready to host</h1>
+        <h1 className="mt-4 font-display text-4xl">Explore the city</h1>
         <div className="mt-10 space-y-10">
           {Object.entries(byCity).map(([city, profiles]) => (
             <section key={city}>

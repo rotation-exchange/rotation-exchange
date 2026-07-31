@@ -28,12 +28,25 @@ function AvailabilityPage() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const { data: existing } = useQuery(myProfileQueryOptions(user?.id));
-  const [status, setStatus] = useState<Availability>("ready to spin");
+  const [status, setStatus] = useState<Availability[]>(["ready to spin"]);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    if (existing?.availability) setStatus(existing.availability as Availability);
+    if (!existing) return;
+    setStatus(
+      (existing.availabilities?.length
+        ? existing.availabilities
+        : [existing.availability ?? "ready to spin"]) as Availability[],
+    );
   }, [existing]);
+
+  const toggle = (option: Availability) =>
+    setStatus((prev) => {
+      if (option === "currently unavailable") return ["currently unavailable"];
+      const next = prev.filter((v) => v !== "currently unavailable");
+      const toggled = next.includes(option) ? next.filter((v) => v !== option) : [...next, option];
+      return toggled.length ? toggled : [option];
+    });
 
   const save = async () => {
     if (!user) return;
@@ -44,13 +57,13 @@ function AvailabilityPage() {
     setSaving(true);
     const { error } = await supabase
       .from("profiles")
-      .update({ availability: status } as never)
+      .update({ availability: status[0] ?? "ready to spin", availabilities: status } as never)
       .eq("user_id", user.id);
     setSaving(false);
     if (error) return toast.error(error.message);
     await queryClient.invalidateQueries({ queryKey: ["my-profile"] });
     await queryClient.invalidateQueries({ queryKey: ["profiles"] });
-    toast.success(`Status set: ${status}`);
+    toast.success(`Status set: ${status.join(", ")}`);
   };
 
   return (
@@ -63,13 +76,15 @@ function AvailabilityPage() {
           {AVAILABILITY_OPTIONS.map((option) => (
             <li key={option}>
               <button
-                onClick={() => setStatus(option)}
+                onClick={() => toggle(option)}
                 className={`label-mono flex w-full items-center justify-between border-b border-border py-5 text-left transition-colors ${
-                  status === option ? "text-primary" : "text-muted-foreground hover:text-foreground"
+                  status.includes(option)
+                    ? "text-primary"
+                    : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {option}
-                <span aria-hidden>{status === option ? "●" : "○"}</span>
+                <span aria-hidden>{status.includes(option) ? "●" : "○"}</span>
               </button>
             </li>
           ))}

@@ -24,8 +24,22 @@ export type Profile = {
   mixes: { label: string; url: string }[];
   links: { label: string; url: string }[];
   availability: Availability;
+  availabilities?: Availability[];
+  userId?: string | null;
   photoUrl?: string | null;
 };
+
+/** All statuses for a profile — "currently unavailable" always stands alone. */
+export function statusList(profile: Profile): Availability[] {
+  const list = profile.availabilities?.length ? profile.availabilities : [profile.availability];
+  if (list.includes("currently unavailable")) return ["currently unavailable"];
+  return list;
+}
+
+export function isOpen(profile: Profile) {
+  const list = statusList(profile);
+  return list.includes("ready to spin") || list.includes("ready to host");
+}
 
 export const PROFILES: Profile[] = [
   {

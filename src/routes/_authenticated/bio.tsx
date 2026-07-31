@@ -51,7 +51,7 @@ function BioPage() {
   const [links, setLinks] = useState<Item[]>([]);
   const [tags, setTags] = useState<string[]>([]);
   const [customTag, setCustomTag] = useState("");
-  const [availability, setAvailability] = useState<Availability>("ready to spin");
+  const [avail, setAvail] = useState<Availability[]>(["ready to spin"]);
   const [saving, setSaving] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -64,8 +64,22 @@ function BioPage() {
     setMixes((existing.mixes ?? []).map((m) => ({ url: m.url })));
     setLinks((existing.links ?? []).map((l) => ({ url: l.url })));
     setTags(existing.tags ?? []);
-    setAvailability((existing.availability as Availability) ?? "ready to spin");
+    setAvail(
+      (existing.availabilities?.length
+        ? existing.availabilities
+        : [existing.availability ?? "ready to spin"]) as Availability[],
+    );
   }, [existing]);
+
+  const toggleAvailability = (option: Availability) =>
+    setAvail((prev) => {
+      if (option === "currently unavailable") return ["currently unavailable"];
+      const next = prev.filter((v) => v !== "currently unavailable");
+      const toggled = next.includes(option)
+        ? next.filter((v) => v !== option)
+        : [...next, option];
+      return toggled.length ? toggled : [option];
+    });
 
   const toggleTag = (tag: string) =>
     setTags((prev) => (prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]));
@@ -117,7 +131,8 @@ function BioPage() {
         mixes: mixes.filter((m) => m.url.trim()).map((m) => ({ label: m.url, url: m.url })),
         links: links.filter((l) => l.url.trim()).map((l) => ({ label: l.url, url: l.url })),
         tags,
-        availability,
+        availability: avail[0] ?? "ready to spin",
+        availabilities: avail,
       };
 
       const { error } = await supabase
@@ -281,9 +296,9 @@ function BioPage() {
             {AVAILABILITY_OPTIONS.map((option) => (
               <button
                 key={option}
-                onClick={() => setAvailability(option)}
+                onClick={() => toggleAvailability(option)}
                 className={`label-mono border px-3 py-2 transition-colors ${
-                  availability === option
+                  avail.includes(option)
                     ? "border-primary bg-primary text-primary-foreground"
                     : "border-border text-muted-foreground hover:border-foreground"
                 }`}

@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ProfileRow } from "@/components/ProfileCard";
-import { PROFILES } from "@/lib/rotation-data";
+import { PROFILES, isOpen } from "@/lib/rotation-data";
 import { profilesQueryOptions } from "@/lib/profiles";
 
 export const Route = createFileRoute("/explore/djs")({
@@ -19,14 +19,14 @@ export const Route = createFileRoute("/explore/djs")({
 
 function DjsPage() {
   const { data: profiles = PROFILES } = useQuery(profilesQueryOptions());
-  const djs = profiles.filter((p) => p.availability === "ready to spin");
+  const djs = profiles.filter(isOpen);
 
   return (
     <div className="min-h-screen">
       <SiteHeader />
       <main className="mx-auto max-w-3xl px-6 py-16">
         <p className="label-mono text-primary">Explore the Scene</p>
-        <h1 className="mt-4 font-display text-4xl">Ready to spin</h1>
+        <h1 className="mt-4 font-display text-4xl">Choose a dj</h1>
         <div className="mt-10 border-t border-border">
           {djs.map((p) => (
             <ProfileRow key={p.slug} profile={p} />
