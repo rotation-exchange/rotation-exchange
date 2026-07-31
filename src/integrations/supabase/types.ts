@@ -14,9 +14,49 @@ export type Database = {
   }
   public: {
     Tables: {
+      invitations: {
+        Row: {
+          created_at: string
+          id: string
+          message: string
+          read_at: string | null
+          recipient_id: string
+          recipient_slug: string
+          sender_id: string
+          sender_name: string
+          sender_slug: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          message?: string
+          read_at?: string | null
+          recipient_id: string
+          recipient_slug?: string
+          sender_id: string
+          sender_name?: string
+          sender_slug?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          message?: string
+          read_at?: string | null
+          recipient_id?: string
+          recipient_slug?: string
+          sender_id?: string
+          sender_name?: string
+          sender_slug?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           about: string
+          availabilities: string[]
           availability: string
           city: string
           country: string
@@ -33,6 +73,7 @@ export type Database = {
         }
         Insert: {
           about?: string
+          availabilities?: string[]
           availability?: string
           city?: string
           country?: string
@@ -49,6 +90,7 @@ export type Database = {
         }
         Update: {
           about?: string
+          availabilities?: string[]
           availability?: string
           city?: string
           country?: string
