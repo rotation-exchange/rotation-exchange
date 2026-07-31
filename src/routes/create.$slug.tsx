@@ -5,8 +5,10 @@ import { toast } from "sonner";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { getProfile, DRAFT_INVITE, type Profile } from "@/lib/rotation-data";
-import { profileBySlugQueryOptions } from "@/lib/profiles";
+import { getProfile, DRAFT_INVITE, statusList, type Profile } from "@/lib/rotation-data";
+import { myProfileQueryOptions, profileBySlugQueryOptions } from "@/lib/profiles";
+import { useAuth } from "@/hooks/useAuth";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/create/$slug")({
   loader: ({ params }): { profile: Profile | null } => ({
@@ -41,12 +43,45 @@ export const Route = createFileRoute("/create/$slug")({
 function ProfilePage() {
   const { slug } = Route.useParams();
   const { profile: staticProfile } = Route.useLoaderData();
+  const { user } = useAuth();
   const { data: dbProfile, isLoading } = useQuery({
     ...profileBySlugQueryOptions(slug),
     enabled: !staticProfile,
   });
+  const { data: myProfile } = useQuery(myProfileQueryOptions(user?.id));
   const profile = staticProfile ?? dbProfile ?? null;
   const [message, setMessage] = useState("");
+  const [sending, setSending] = useState(false);
+
+  const sendInvite = async () => {
+    if (!profile) return;
+    if (!user) {
+      toast.error("Sign in to send an invite");
+      return;
+    }
+    if (!profile.userId) {
+      toast.error("This is an example profile — invites can only go to registered members");
+      return;
+    }
+    if (profile.userId === user.id) {
+      toast.error("That is your own profile");
+      return;
+    }
+    const text = message.trim() || DRAFT_INVITE;
+    setSending(true);
+    const { error } = await supabase.from("invitations").insert({
+      sender_id: user.id,
+      sender_name: myProfile?.name ?? user.email ?? "A selector",
+      sender_slug: myProfile?.slug ?? "",
+      recipient_id: profile.userId,
+      recipient_slug: profile.slug,
+      message: text,
+    } as never);
+    setSending(false);
+    if (error) return toast.error(error.message);
+    setMessage("");
+    toast.success(`Invite sent to ${profile.name}`);
+  };
 
   if (!profile) {
     return (
@@ -83,7 +118,9 @@ function ProfilePage() {
             {profile.city}, {profile.country}
           </p>
           <h1 className="mt-3 font-display text-4xl">{profile.name}</h1>
-          <p className="label-mono mt-3 text-muted-foreground">{profile.availability}</p>
+          <p className="label-mono mt-3 text-muted-foreground">
+            {statusList(profile).join(" · ")}
+          </p>
 
           <p className="mt-8 text-lg leading-relaxed text-muted-foreground">{profile.about}</p>
 
@@ -140,9 +177,10 @@ function ProfilePage() {
             variant="hero"
             size="wide"
             className="mt-4 w-full"
-            onClick={() => toast.success(`Invite sent to ${profile.name}`)}
+            disabled={sending}
+            onClick={sendInvite}
           >
-            Send invite
+            {sending ? "Sending…" : "Send invite"}
           </Button>
         </aside>
       </main>
