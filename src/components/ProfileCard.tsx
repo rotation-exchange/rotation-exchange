@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import type { Profile } from "@/lib/rotation-data";
+import { statusList, type Profile } from "@/lib/rotation-data";
 
 export function ProfileRow({ profile }: { profile: Profile }) {
   return (
@@ -10,7 +10,7 @@ export function ProfileRow({ profile }: { profile: Profile }) {
     >
       <span className="font-display text-lg group-hover:text-primary">{profile.name}</span>
       <span className="label-mono text-muted-foreground">
-        {profile.city} · {profile.availability}
+        {profile.city} · {statusList(profile).join(" · ")}
       </span>
     </Link>
   );
