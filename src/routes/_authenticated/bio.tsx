@@ -6,7 +6,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { TAGS } from "@/lib/rotation-data";
+import { AVAILABILITY_OPTIONS, TAGS, type Availability } from "@/lib/rotation-data";
 import { myProfileQueryOptions, slugify } from "@/lib/profiles";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
@@ -50,6 +50,8 @@ function BioPage() {
   const [mixes, setMixes] = useState<Item[]>([]);
   const [links, setLinks] = useState<Item[]>([]);
   const [tags, setTags] = useState<string[]>([]);
+  const [customTag, setCustomTag] = useState("");
+  const [availability, setAvailability] = useState<Availability>("ready to spin");
   const [saving, setSaving] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -62,10 +64,18 @@ function BioPage() {
     setMixes((existing.mixes ?? []).map((m) => ({ url: m.url })));
     setLinks((existing.links ?? []).map((l) => ({ url: l.url })));
     setTags(existing.tags ?? []);
+    setAvailability((existing.availability as Availability) ?? "ready to spin");
   }, [existing]);
 
   const toggleTag = (tag: string) =>
     setTags((prev) => (prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]));
+
+  const addCustomTag = () => {
+    const value = customTag.trim();
+    if (!value) return;
+    setTags((prev) => (prev.includes(value) ? prev : [...prev, value]));
+    setCustomTag("");
+  };
 
   const update = (
     setter: React.Dispatch<React.SetStateAction<Item[]>>,
@@ -107,6 +117,7 @@ function BioPage() {
         mixes: mixes.filter((m) => m.url.trim()).map((m) => ({ label: m.url, url: m.url })),
         links: links.filter((l) => l.url.trim()).map((l) => ({ label: l.url, url: l.url })),
         tags,
+        availability,
       };
 
       const { error } = await supabase
@@ -235,7 +246,7 @@ function BioPage() {
 
         <Field label="my tags">
           <div className="flex flex-wrap gap-2">
-            {TAGS.map((tag) => (
+            {[...TAGS, ...tags.filter((t) => !TAGS.includes(t as never))].map((tag) => (
               <button
                 key={tag}
                 onClick={() => toggleTag(tag)}
@@ -246,6 +257,38 @@ function BioPage() {
                 }`}
               >
                 {tag}
+              </button>
+            ))}
+            <input
+              value={customTag}
+              onChange={(e) => setCustomTag(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  addCustomTag();
+                }
+              }}
+              onBlur={addCustomTag}
+              placeholder="OTHER"
+              aria-label="Add your own tag"
+              className="label-mono w-28 border border-border bg-transparent px-3 py-2 text-foreground placeholder:text-muted-foreground/60 focus:border-foreground focus:outline-none"
+            />
+          </div>
+        </Field>
+
+        <Field label="my availability">
+          <div className="flex flex-wrap gap-2">
+            {AVAILABILITY_OPTIONS.map((option) => (
+              <button
+                key={option}
+                onClick={() => setAvailability(option)}
+                className={`label-mono border px-3 py-2 transition-colors ${
+                  availability === option
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border text-muted-foreground hover:border-foreground"
+                }`}
+              >
+                {option}
               </button>
             ))}
           </div>
