@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedAvailabilityRouteImport } from './routes/_authenticated/availability'
 import { Route as AuthenticatedBioRouteImport } from './routes/_authenticated/bio'
+import { Route as AuthenticatedInvitationsRouteImport } from './routes/_authenticated/invitations'
 import { Route as CreateIndexRouteImport } from './routes/create.index'
 import { Route as CreateSlugRouteImport } from './routes/create.$slug'
 import { Route as ExploreIndexRouteImport } from './routes/explore.index'
@@ -45,6 +46,12 @@ const AuthenticatedBioRoute = AuthenticatedBioRouteImport.update({
   path: '/bio',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedInvitationsRoute =
+  AuthenticatedInvitationsRouteImport.update({
+    id: '/invitations',
+    path: '/invitations',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const CreateIndexRoute = CreateIndexRouteImport.update({
   id: '/create/',
   path: '/create/',
@@ -76,6 +83,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/availability': typeof AuthenticatedAvailabilityRoute
   '/bio': typeof AuthenticatedBioRoute
+  '/invitations': typeof AuthenticatedInvitationsRoute
   '/create/$slug': typeof CreateSlugRoute
   '/explore/cities': typeof ExploreCitiesRoute
   '/explore/djs': typeof ExploreDjsRoute
@@ -87,6 +95,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/availability': typeof AuthenticatedAvailabilityRoute
   '/bio': typeof AuthenticatedBioRoute
+  '/invitations': typeof AuthenticatedInvitationsRoute
   '/create/$slug': typeof CreateSlugRoute
   '/explore/cities': typeof ExploreCitiesRoute
   '/explore/djs': typeof ExploreDjsRoute
@@ -100,6 +109,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/_authenticated/availability': typeof AuthenticatedAvailabilityRoute
   '/_authenticated/bio': typeof AuthenticatedBioRoute
+  '/_authenticated/invitations': typeof AuthenticatedInvitationsRoute
   '/create/$slug': typeof CreateSlugRoute
   '/explore/cities': typeof ExploreCitiesRoute
   '/explore/djs': typeof ExploreDjsRoute
@@ -113,6 +123,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/availability'
     | '/bio'
+    | '/invitations'
     | '/create/$slug'
     | '/explore/cities'
     | '/explore/djs'
@@ -124,6 +135,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/availability'
     | '/bio'
+    | '/invitations'
     | '/create/$slug'
     | '/explore/cities'
     | '/explore/djs'
@@ -136,6 +148,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/_authenticated/availability'
     | '/_authenticated/bio'
+    | '/_authenticated/invitations'
     | '/create/$slug'
     | '/explore/cities'
     | '/explore/djs'
@@ -191,6 +204,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedBioRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/invitations': {
+      id: '/_authenticated/invitations'
+      path: '/invitations'
+      fullPath: '/invitations'
+      preLoaderRoute: typeof AuthenticatedInvitationsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/create/': {
       id: '/create/'
       path: '/create'
@@ -232,11 +252,13 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAvailabilityRoute: typeof AuthenticatedAvailabilityRoute
   AuthenticatedBioRoute: typeof AuthenticatedBioRoute
+  AuthenticatedInvitationsRoute: typeof AuthenticatedInvitationsRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAvailabilityRoute: AuthenticatedAvailabilityRoute,
   AuthenticatedBioRoute: AuthenticatedBioRoute,
+  AuthenticatedInvitationsRoute: AuthenticatedInvitationsRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
