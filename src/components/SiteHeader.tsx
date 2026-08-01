@@ -10,7 +10,7 @@ export function SiteHeader() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { data: invitations = [] } = useQuery(receivedInvitationsQueryOptions(user?.id));
-  const unread = invitations.filter((i) => !i.read_at).length;
+  const unread = invitations.filter((i) => i.recipient_id === user?.id && !i.read_at).length;
 
   const signOut = async () => {
     await queryClient.cancelQueries();
@@ -29,9 +29,9 @@ export function SiteHeader() {
         <nav className="label-mono flex flex-wrap gap-x-6 gap-y-2 text-muted-foreground">
           <Link to="/create" className="hover:text-primary">Create</Link>
           <Link to="/explore" className="hover:text-primary">Explore</Link>
-          <Link to="/bio" className="hover:text-primary">My bio</Link>
           {user ? (
             <>
+              <Link to="/bio" className="hover:text-primary">My bio</Link>
               <Link to="/invitations" className="relative hover:text-primary">
                 Invitations
                 {unread > 0 && (
