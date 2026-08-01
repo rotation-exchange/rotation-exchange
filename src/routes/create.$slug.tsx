@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { ArrowUpRight, Play } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -113,7 +114,7 @@ function ProfilePage() {
             <img
               src={profile.photoUrl}
               alt={`${profile.name}, selector in ${profile.city}`}
-              className="mt-8 h-40 w-40 object-cover"
+              className="mt-8 h-80 w-80 object-cover"
             />
           )}
           <p className="label-mono mt-8 text-primary">
@@ -129,11 +130,25 @@ function ProfilePage() {
           {profile.mixes.length > 0 && (
             <section className="mt-10">
               <h2 className="label-mono text-foreground">Mixes</h2>
-              <ul className="mt-3">
+              <ul className="mt-3 space-y-3">
                 {profile.mixes.map((m: { label: string; url: string }) => (
-                  <li key={m.url} className="border-b border-border py-3">
-                    <a href={m.url} target="_blank" rel="noreferrer" className="hover:text-primary">
+                  <li
+                    key={m.url}
+                    className="flex items-center gap-4 border border-border bg-card p-4"
+                  >
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-border text-primary">
+                      <Play className="h-4 w-4" fill="currentColor" />
+                    </span>
+                    <span className="label-mono min-w-0 flex-1 truncate text-muted-foreground">
                       {m.label}
+                    </span>
+                    <a
+                      href={m.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="label-mono flex shrink-0 items-center gap-1 border border-border px-3 py-2 transition-colors hover:border-primary hover:text-primary"
+                    >
+                      open <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
                   </li>
                 ))}
