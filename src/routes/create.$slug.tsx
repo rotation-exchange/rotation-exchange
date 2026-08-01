@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -44,6 +44,7 @@ function ProfilePage() {
   const { slug } = Route.useParams();
   const { profile: staticProfile } = Route.useLoaderData();
   const { user } = useAuth();
+  const navigate = useNavigate();
   const { data: dbProfile, isLoading } = useQuery({
     ...profileBySlugQueryOptions(slug),
     enabled: !staticProfile,
@@ -57,6 +58,7 @@ function ProfilePage() {
     if (!profile) return;
     if (!user) {
       toast.error("Sign in to send an invite");
+      navigate({ to: "/auth" });
       return;
     }
     if (!profile.userId) {
