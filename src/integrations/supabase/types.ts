@@ -18,6 +18,7 @@ export type Database = {
         Row: {
           created_at: string
           id: string
+          kind: string
           message: string
           read_at: string | null
           recipient_id: string
@@ -25,11 +26,13 @@ export type Database = {
           sender_id: string
           sender_name: string
           sender_slug: string
+          thread_id: string
           updated_at: string
         }
         Insert: {
           created_at?: string
           id?: string
+          kind?: string
           message?: string
           read_at?: string | null
           recipient_id: string
@@ -37,11 +40,13 @@ export type Database = {
           sender_id: string
           sender_name?: string
           sender_slug?: string
+          thread_id: string
           updated_at?: string
         }
         Update: {
           created_at?: string
           id?: string
+          kind?: string
           message?: string
           read_at?: string | null
           recipient_id?: string
@@ -49,6 +54,7 @@ export type Database = {
           sender_id?: string
           sender_name?: string
           sender_slug?: string
+          thread_id?: string
           updated_at?: string
         }
         Relationships: []
