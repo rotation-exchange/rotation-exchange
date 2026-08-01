@@ -44,7 +44,7 @@ function Index() {
       <main className="mx-auto max-w-6xl px-6">
         <section className="grid gap-10 py-16 md:grid-cols-2 md:items-center md:py-24">
           <div>
-            <p className="label-mono text-primary">Rotation.net</p>
+            <p className="label-mono text-primary">Rotation.city</p>
             <h1 className="mt-6 font-display text-4xl leading-[1.05] md:text-5xl">
               Rotation connects people who create local music scenes.
             </h1>
@@ -99,19 +99,23 @@ function Index() {
 
         <section className="border-t border-border py-16 md:py-24">
           <h2 className="font-display text-3xl md:text-4xl">Who is Rotation for?</h2>
-          <div className="mt-10 grid gap-8 md:grid-cols-3">
+          <div className="mt-10 grid gap-8 md:grid-cols-2">
             <p className="text-muted-foreground">
-              Rotation is for DJs who organise their own events and invite guest selectors to their
-              city.
+              Rotation is for DJs who organise their own events and invite guest DJs to their city.
+            </p>
+            <p className="text-muted-foreground">
+              Create a Rotation, invite another DJ and become part of the network. One day, someone
+              else may invite you. They might offer you a couch, breakfast or simply show you the
+              B-side of their city.
             </p>
             <p className="text-muted-foreground">
               It is also for promoters and venue managers who curate music programmes and create
               spaces where music, people and local culture come together.
             </p>
             <p className="text-muted-foreground">
-              A Rotation is about music, hospitality and cultural exchange. Offering a place to
-              stay, sharing breakfast, visiting a record shop, walking through the city or simply
-              sharing your favourite places and the B-side of your city.
+              A Rotation is about music, hospitality and cultural exchange. It might mean offering a
+              guest DJ a place to stay, sharing breakfast, visiting a record shop, walking through
+              the city, or simply sharing some of your favourite places.
             </p>
           </div>
         </section>
@@ -119,7 +123,7 @@ function Index() {
 
       <footer className="border-t border-border py-8">
         <p className="label-mono mx-auto max-w-6xl px-6 text-muted-foreground">
-          Rotation.net — the B-side of your city
+          Rotation.city — the B-side of your city
         </p>
       </footer>
     </div>
