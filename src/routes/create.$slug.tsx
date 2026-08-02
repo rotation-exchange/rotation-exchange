@@ -105,8 +105,8 @@ function ProfilePage() {
   return (
     <div className="min-h-screen">
       <SiteHeader />
-      <main className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-[1.2fr_1fr]">
-        <article>
+      <main className="mx-auto grid max-w-6xl gap-10 px-4 py-10 sm:px-6 sm:py-16 md:grid-cols-[minmax(0,1fr)_340px] md:gap-12">
+        <article className="min-w-0">
           <Link to="/create" className="label-mono text-muted-foreground hover:text-primary">
             ← all profiles
           </Link>
@@ -114,13 +114,13 @@ function ProfilePage() {
             <img
               src={profile.photoUrl}
               alt={`${profile.name}, selector in ${profile.city}`}
-              className="mt-8 h-80 w-80 max-w-full object-cover"
+              className="mt-8 aspect-square w-full max-w-80 object-cover sm:w-80"
             />
           )}
           <p className="label-mono mt-8 text-primary">
             {profile.city}, {profile.country}
           </p>
-          <h1 className="mt-3 font-display text-4xl">{profile.name}</h1>
+          <h1 className="mt-3 break-words font-display text-3xl sm:text-4xl">{profile.name}</h1>
           <p className="label-mono mt-3 text-muted-foreground">
             {statusList(profile).join(" · ")}
           </p>
@@ -130,9 +130,9 @@ function ProfilePage() {
           {profile.mixes.length > 0 && (
             <section className="mt-10">
               <h2 className="label-mono text-foreground">Mixes</h2>
-              <ul className="mt-3 space-y-3">
+              <ul className="mt-3 max-w-xl space-y-3">
                 {profile.mixes.map((m: { label: string; url: string }) => (
-                  <li key={m.url}>
+                  <li key={m.url} className="min-w-0">
                     <MixWidget url={m.url} />
                   </li>
                 ))}
@@ -155,16 +155,21 @@ function ProfilePage() {
             </section>
           )}
 
-          <section className="mt-10 flex flex-wrap gap-2">
-            {profile.tags.map((t: string) => (
-              <span key={t} className="label-mono border border-border px-3 py-1.5">
-                {t}
-              </span>
-            ))}
-          </section>
+          {profile.tags.length > 0 && (
+            <section className="mt-10">
+              <h2 className="label-mono text-foreground">identification tags and interests</h2>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {profile.tags.map((t: string) => (
+                  <span key={t} className="label-mono border border-border px-3 py-1.5">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </section>
+          )}
         </article>
 
-        <aside className="h-fit border border-border bg-card p-6 md:sticky md:top-10">
+        <aside className="h-fit min-w-0 border border-border bg-card p-5 sm:p-6 md:sticky md:top-10">
           <h2 className="font-display text-2xl">Send invite</h2>
           <p className="label-mono mt-2 text-muted-foreground">to {profile.name}</p>
           <Textarea
