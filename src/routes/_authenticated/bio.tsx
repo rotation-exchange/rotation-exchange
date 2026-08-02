@@ -14,12 +14,12 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/_authenticated/bio")({
   head: () => ({
     meta: [
-      { title: "My bio — Rotation" },
+      { title: "My profile — Rotation" },
       {
         name: "description",
         content: "Build your Rotation profile: city, about, photo, mixes, links and tags.",
       },
-      { property: "og:title", content: "My bio — Rotation" },
+      { property: "og:title", content: "My profile — Rotation" },
       { property: "og:description", content: "Build your Rotation profile." },
     ],
   }),
@@ -155,7 +155,7 @@ function BioPage() {
     <div className="min-h-screen">
       <SiteHeader />
       <main className="mx-auto max-w-2xl px-6 py-16">
-        <p className="label-mono text-primary">My bio</p>
+        <p className="label-mono text-primary">My profile</p>
         <h1 className="mt-4 font-display text-4xl">Your page in the Rotation</h1>
         {isLoading && <p className="label-mono mt-4 text-muted-foreground">loading your bio…</p>}
 

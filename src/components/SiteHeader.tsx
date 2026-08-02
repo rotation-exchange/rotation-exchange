@@ -31,7 +31,7 @@ export function SiteHeader() {
           <Link to="/explore" className="hover:text-primary">Explore</Link>
           {user ? (
             <>
-              <Link to="/bio" className="hover:text-primary">My bio</Link>
+              <Link to="/bio" className="hover:text-primary">My profile</Link>
               <Link to="/invitations" className="relative hover:text-primary">
                 Invitations
                 {unread > 0 && (
