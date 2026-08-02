@@ -1,8 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Button } from "@/components/ui/button";
 import luggage from "@/assets/dj-luggage.jpg";
+import wordmark from "@/assets/rotation-wordmark.jpg";
+import routeMap from "@/assets/rotation-map.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -34,18 +36,39 @@ const EXPLORE_MENU = [
   { label: "rotation residents by city", to: "/explore/cities" },
 ] as const;
 
+const SLIDES = [
+  {
+    src: wordmark,
+    alt: "Rotation logo: a stack of vinyl records with a passport and travel ticket, with the word Rotation beneath",
+  },
+  {
+    src: routeMap,
+    alt: "Airline-style route map where each city is marked with the Rotation logo, linked by dashed air and rail routes",
+  },
+  {
+    src: luggage,
+    alt: "Illustration of an unpacked DJ backpack with vinyl records, headphones, a passport and travel tickets",
+  },
+] as const;
+
 function Index() {
   const [open, setOpen] = useState<"create" | "explore" | null>(null);
+  const [slide, setSlide] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => setSlide((s) => (s + 1) % SLIDES.length), 5000);
+    return () => clearInterval(id);
+  }, []);
 
   return (
     <div className="min-h-screen">
       <SiteHeader />
 
-      <main className="mx-auto max-w-6xl px-6">
-        <section className="grid gap-10 py-16 md:grid-cols-2 md:items-center md:py-24">
-          <div>
+      <main className="mx-auto max-w-6xl px-4 sm:px-6">
+        <section className="grid gap-10 py-12 md:grid-cols-2 md:items-center md:py-24">
+          <div className="min-w-0">
             <p className="label-mono text-primary">Rotation.city</p>
-            <h1 className="mt-6 font-display text-4xl leading-[1.05] md:text-5xl">
+            <h1 className="mt-6 font-display text-3xl leading-[1.05] sm:text-4xl md:text-5xl">
               Rotation connects people who create local music scenes.
             </h1>
             <p className="mt-8 max-w-md text-lg text-muted-foreground">
@@ -88,17 +111,24 @@ function Index() {
             )}
           </div>
 
-          <img
-            src={luggage}
-            alt="Illustration of an unpacked DJ backpack with vinyl records, headphones, a passport and travel tickets"
-            width={1408}
-            height={1008}
-            className="w-full"
-          />
+          <div className="relative aspect-[1408/1008] w-full overflow-hidden">
+            {SLIDES.map((s, i) => (
+              <img
+                key={s.src}
+                src={s.src}
+                alt={s.alt}
+                width={1408}
+                height={1008}
+                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-1000 ${
+                  i === slide ? "opacity-100" : "opacity-0"
+                }`}
+              />
+            ))}
+          </div>
         </section>
 
-        <section className="border-t border-border py-16 md:py-24">
-          <h2 className="font-display text-3xl md:text-4xl">Who is Rotation for?</h2>
+        <section className="border-t border-border py-12 md:py-24">
+          <h2 className="font-display text-2xl sm:text-3xl md:text-4xl">Who is Rotation for?</h2>
           <div className="mt-10 grid gap-8 md:grid-cols-2">
             <p className="text-muted-foreground">
               Rotation is for DJs who organise their own events and invite guest DJs to their city.
@@ -122,7 +152,7 @@ function Index() {
       </main>
 
       <footer className="border-t border-border py-8">
-        <p className="label-mono mx-auto max-w-6xl px-6 text-muted-foreground">
+        <p className="label-mono mx-auto max-w-6xl px-4 text-muted-foreground sm:px-6">
           Rotation.city — the B-side of your city
         </p>
       </footer>
