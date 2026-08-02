@@ -7,7 +7,7 @@ export const Route = createFileRoute("/explore/")({
       { title: "Explore the Scene — Rotation" },
       {
         name: "description",
-        content: "Choose a dj who is ready to spin, or explore cities ready to host.",
+        content: "Browse profiles ready to spin, or Rotation residents by city ready to host.",
       },
       { property: "og:title", content: "Explore the Scene — Rotation" },
       { property: "og:description", content: "Selectors ready to spin, cities ready to host." },
@@ -25,8 +25,8 @@ function ExploreIndex() {
         <h1 className="mt-4 font-display text-4xl">Where do you want to go?</h1>
         <ul className="mt-10 border-t border-border">
           {[
-            { label: "choose a dj", to: "/explore/djs" as const },
-            { label: "explore the city", to: "/explore/cities" as const },
+            { label: "profiles", to: "/explore/djs" as const },
+            { label: "rotation residents by city", to: "/explore/cities" as const },
           ].map((item) => (
             <li key={item.to}>
               <Link

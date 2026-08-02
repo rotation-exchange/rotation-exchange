@@ -8,9 +8,9 @@ import { profilesQueryOptions } from "@/lib/profiles";
 export const Route = createFileRoute("/explore/cities")({
   head: () => ({
     meta: [
-      { title: "Explore the city — Rotation" },
+      { title: "Rotation Residents by City — Rotation" },
       { name: "description", content: "Cities ready to host a guest selector, listed A to Z." },
-      { property: "og:title", content: "Explore the city — Rotation" },
+      { property: "og:title", content: "Rotation Residents by City — Rotation" },
       { property: "og:description", content: "Cities ready to host, listed A to Z." },
     ],
   }),
@@ -31,7 +31,7 @@ function CitiesPage() {
       <SiteHeader />
       <main className="mx-auto max-w-3xl px-6 py-16">
         <p className="label-mono text-primary">Explore the Scene</p>
-        <h1 className="mt-4 font-display text-4xl">Explore the city</h1>
+        <h1 className="mt-4 font-display text-4xl">Rotation Residents by City</h1>
         <div className="mt-10 space-y-10">
           {Object.entries(byCity).map(([city, profiles]) => (
             <section key={city}>

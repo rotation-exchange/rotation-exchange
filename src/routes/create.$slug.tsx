@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { getProfile, DRAFT_INVITE, statusList, type Profile } from "@/lib/rotation-data";
 import { myProfileQueryOptions, profileBySlugQueryOptions } from "@/lib/profiles";
+import { MixWidget } from "@/components/MixWidget";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -113,7 +114,7 @@ function ProfilePage() {
             <img
               src={profile.photoUrl}
               alt={`${profile.name}, selector in ${profile.city}`}
-              className="mt-8 h-40 w-40 object-cover"
+              className="mt-8 h-80 w-80 max-w-full object-cover"
             />
           )}
           <p className="label-mono mt-8 text-primary">
@@ -129,12 +130,10 @@ function ProfilePage() {
           {profile.mixes.length > 0 && (
             <section className="mt-10">
               <h2 className="label-mono text-foreground">Mixes</h2>
-              <ul className="mt-3">
+              <ul className="mt-3 space-y-3">
                 {profile.mixes.map((m: { label: string; url: string }) => (
-                  <li key={m.url} className="border-b border-border py-3">
-                    <a href={m.url} target="_blank" rel="noreferrer" className="hover:text-primary">
-                      {m.label}
-                    </a>
+                  <li key={m.url}>
+                    <MixWidget url={m.url} />
                   </li>
                 ))}
               </ul>

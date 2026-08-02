@@ -25,13 +25,13 @@ export const Route = createFileRoute("/")({
 
 const CREATE_MENU = [
   { label: "create a Rotation", to: "/create" },
-  { label: "my bio", to: "/bio" },
+  { label: "my profile", to: "/bio" },
   { label: "my availability", to: "/availability" },
 ] as const;
 
 const EXPLORE_MENU = [
-  { label: "choose a dj", to: "/explore/djs" },
-  { label: "explore the city", to: "/explore/cities" },
+  { label: "profiles", to: "/explore/djs" },
+  { label: "rotation residents by city", to: "/explore/cities" },
 ] as const;
 
 function Index() {

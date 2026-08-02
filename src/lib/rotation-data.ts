@@ -1,6 +1,9 @@
 export type Availability = "ready to spin" | "ready to host" | "currently unavailable";
 
 export const TAGS = [
+  "dj",
+  "promoter",
+  "venue owner",
   "turntable culture",
   "digging",
   "eclectic",
