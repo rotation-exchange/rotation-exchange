@@ -114,7 +114,7 @@ function ProfilePage() {
             <img
               src={profile.photoUrl}
               alt={`${profile.name}, selector in ${profile.city}`}
-              className="mt-8 aspect-square w-full max-w-80 object-cover sm:w-80"
+              className="mt-8 aspect-square w-full max-w-[20rem] object-cover"
             />
           )}
           <p className="label-mono mt-8 text-primary">
