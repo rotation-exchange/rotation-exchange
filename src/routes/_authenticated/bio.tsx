@@ -10,6 +10,7 @@ import { AVAILABILITY_OPTIONS, TAGS, type Availability } from "@/lib/rotation-da
 import { myProfileQueryOptions, slugify } from "@/lib/profiles";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
+import { MixWidget } from "@/components/MixWidget";
 
 export const Route = createFileRoute("/_authenticated/bio")({
   head: () => ({
@@ -53,6 +54,8 @@ function BioPage() {
   const [customTag, setCustomTag] = useState("");
   const [avail, setAvail] = useState<Availability[]>(["ready to spin"]);
   const [saving, setSaving] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -151,6 +154,31 @@ function BioPage() {
     }
   };
 
+  const deleteProfile = async () => {
+    if (!user) return;
+    setDeleting(true);
+    try {
+      const { error } = await supabase.from("profiles").delete().eq("user_id", user.id);
+      if (error) throw error;
+      await queryClient.invalidateQueries({ queryKey: ["my-profile"] });
+      await queryClient.invalidateQueries({ queryKey: ["profiles"] });
+      setConfirmDelete(false);
+      setName("");
+      setCity("");
+      setAbout("");
+      setPhoto(null);
+      setMixes([]);
+      setLinks([]);
+      setTags([]);
+      setAvail(["ready to spin"]);
+      toast.success("Profile deleted");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not delete your profile");
+    } finally {
+      setDeleting(false);
+    }
+  };
+
   return (
     <div className="min-h-screen">
       <SiteHeader />
@@ -206,7 +234,7 @@ function BioPage() {
               Upload a photo
             </Button>
             {photo && (
-              <img src={photo} alt="Your profile" className="h-20 w-20 object-cover" />
+              <img src={photo} alt="Your profile" className="h-40 w-40 object-cover" />
             )}
           </div>
         </Field>
@@ -214,18 +242,14 @@ function BioPage() {
         <Field label="mixes">
           <div className="space-y-3">
             {mixes.map((mix, i) => (
-              <div key={i}>
+              <div key={i} className="space-y-2">
                 <Input
                   value={mix.url}
                   onChange={(e) => update(setMixes, i, e.target.value)}
                   placeholder="Mixcloud, SoundCloud or any mix URL"
                   className="rounded-none"
                 />
-                {/(mixcloud|soundcloud)\.com/.test(mix.url) && (
-                  <p className="label-mono mt-2 text-muted-foreground">
-                    widget detected — player will embed on your profile
-                  </p>
-                )}
+                {mix.url.trim() && <MixWidget url={mix.url.trim()} />}
               </div>
             ))}
           </div>
@@ -259,7 +283,7 @@ function BioPage() {
           </Button>
         </Field>
 
-        <Field label="my tags">
+        <Field label="identification tags and interests">
           <div className="flex flex-wrap gap-2">
             {[...TAGS, ...tags.filter((t) => !TAGS.includes(t as never))].map((tag) => (
               <button
