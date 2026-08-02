@@ -7,7 +7,7 @@ export const Route = createFileRoute("/explore/")({
       { title: "Explore the Scene — Rotation" },
       {
         name: "description",
-        content: "Profiles who is ready to spin, or explore cities ready to host.",
+        content: "Browse profiles ready to spin, or Rotation residents by city ready to host.",
       },
       { property: "og:title", content: "Explore the Scene — Rotation" },
       { property: "og:description", content: "Selectors ready to spin, cities ready to host." },
