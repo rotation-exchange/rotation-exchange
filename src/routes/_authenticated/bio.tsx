@@ -336,6 +336,26 @@ function BioPage() {
         <Button variant="hero" size="wide" className="mt-8" disabled={saving} onClick={save}>
           {saving ? "Saving…" : "Save bio"}
         </Button>
+
+        <section className="mt-12 border-t border-border pt-8">
+          {!confirmDelete ? (
+            <Button variant="ink" onClick={() => setConfirmDelete(true)}>
+              Delete profile
+            </Button>
+          ) : (
+            <div>
+              <p className="label-mono text-primary">are you sure?</p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <Button variant="hero" disabled={deleting} onClick={deleteProfile}>
+                  {deleting ? "Deleting…" : "yes i am sure"}
+                </Button>
+                <Button variant="ink" onClick={() => setConfirmDelete(false)}>
+                  no, go back
+                </Button>
+              </div>
+            </div>
+          )}
+        </section>
       </main>
     </div>
   );
