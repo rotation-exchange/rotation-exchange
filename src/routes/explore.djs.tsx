@@ -4,6 +4,8 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { ProfileRow } from "@/components/ProfileCard";
 import { PROFILES, isOpen } from "@/lib/rotation-data";
 import { profilesQueryOptions } from "@/lib/profiles";
+import { getInviteCounts } from "@/lib/invite-stats.functions";
+import { byInvitesSent } from "@/lib/invite-sort";
 
 export const Route = createFileRoute("/explore/djs")({
   head: () => ({
@@ -19,7 +21,11 @@ export const Route = createFileRoute("/explore/djs")({
 
 function DjsPage() {
   const { data: profiles = PROFILES } = useQuery(profilesQueryOptions());
-  const djs = profiles.filter(isOpen);
+  const { data: counts = {} } = useQuery({
+    queryKey: ["invite-counts"],
+    queryFn: () => getInviteCounts(),
+  });
+  const djs = byInvitesSent(profiles.filter(isOpen), counts);
 
   return (
     <div className="min-h-screen">

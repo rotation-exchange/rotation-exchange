@@ -10,7 +10,8 @@ export function ProfileRow({ profile }: { profile: Profile }) {
     >
       <span className="font-display text-lg group-hover:text-primary">{profile.name}</span>
       <span className="label-mono text-muted-foreground">
-        {profile.city} · {statusList(profile).join(" · ")}
+        {profile.city} ·{" "}
+        <span className="font-bold text-primary">{statusList(profile).join(" · ")}</span>
       </span>
     </Link>
   );
