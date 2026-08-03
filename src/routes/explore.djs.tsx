@@ -2,16 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ProfileRow } from "@/components/ProfileCard";
-import { PROFILES, isOpen, type Profile } from "@/lib/rotation-data";
+import { PROFILES, isOpen } from "@/lib/rotation-data";
 import { profilesQueryOptions } from "@/lib/profiles";
 import { getInviteCounts } from "@/lib/invite-stats.functions";
-
-/** Most active inviters first — by how many different profiles they invited. */
-export function byInvitesSent(profiles: Profile[], counts: Record<string, number>) {
-  return [...profiles].sort(
-    (a, b) => (counts[b.userId ?? ""] ?? 0) - (counts[a.userId ?? ""] ?? 0),
-  );
-}
+import { byInvitesSent } from "@/lib/invite-sort";
 
 export const Route = createFileRoute("/explore/djs")({
   head: () => ({

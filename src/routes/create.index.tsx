@@ -5,7 +5,7 @@ import { ProfileRow } from "@/components/ProfileCard";
 import { PROFILES } from "@/lib/rotation-data";
 import { profilesQueryOptions } from "@/lib/profiles";
 import { getInviteCounts } from "@/lib/invite-stats.functions";
-import { byInvitesSent } from "./explore.djs";
+import { byInvitesSent } from "@/lib/invite-sort";
 
 export const Route = createFileRoute("/create/")({
   head: () => ({
