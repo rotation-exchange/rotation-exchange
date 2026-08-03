@@ -4,6 +4,8 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { ProfileRow } from "@/components/ProfileCard";
 import { PROFILES } from "@/lib/rotation-data";
 import { profilesQueryOptions } from "@/lib/profiles";
+import { getInviteCounts } from "@/lib/invite-stats.functions";
+import { byInvitesSent } from "./explore.djs";
 
 export const Route = createFileRoute("/create/")({
   head: () => ({
@@ -22,6 +24,11 @@ export const Route = createFileRoute("/create/")({
 
 function CreatePage() {
   const { data: profiles = PROFILES } = useQuery(profilesQueryOptions());
+  const { data: counts = {} } = useQuery({
+    queryKey: ["invite-counts"],
+    queryFn: () => getInviteCounts(),
+  });
+  const sorted = byInvitesSent(profiles, counts);
 
   return (
     <div className="min-h-screen">
@@ -33,7 +40,7 @@ function CreatePage() {
           Open a profile to read their bio and send an invite.
         </p>
         <div className="mt-10 border-t border-border">
-          {profiles.map((p) => (
+          {sorted.map((p) => (
             <ProfileRow key={p.slug} profile={p} />
           ))}
         </div>

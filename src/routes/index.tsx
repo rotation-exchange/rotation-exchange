@@ -43,7 +43,7 @@ const SLIDES = [
   },
   {
     src: routeMap,
-    alt: "Airline-style route map where each city is marked with the Rotation logo, linked by dashed air and rail routes",
+    alt: "Illustrated railway station departure board listing times, cities and dates of upcoming Rotations",
   },
   {
     src: luggage,
