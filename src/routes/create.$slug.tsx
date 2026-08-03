@@ -178,7 +178,7 @@ function ProfilePage() {
             onChange={(e) => setMessage(e.target.value)}
             placeholder={DRAFT_INVITE}
             rows={9}
-            className="mt-5 rounded-none"
+            className="mt-5 rounded-none placeholder:text-muted-foreground/50"
           />
           <Button
             variant="hero"
