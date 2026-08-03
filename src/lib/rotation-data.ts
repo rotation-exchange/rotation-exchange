@@ -62,8 +62,13 @@ export function isOpen(profile: Profile) {
 
 export const PROFILES: Profile[] = [];
 
-export const DRAFT_INVITE =
-  "I like your mixes, I have dates available. I am offering 350 EUR, drinks, a room to stay the night, a couch to stay the night, a breakfast, a walk to the record shop, park or cultural place, ...";
+export const DRAFT_INVITE = `Hi,
+
+I've been listening to your mixes and I'd love to invite you to play at my Rotation in [City].
+
+I have dates available and I'm offering a fee of 350 EUR, accommodation (a room or a couch), breakfast, and if you'd like, a visit to a record shop or a walk through some of my favourite places in the city.
+
+Looking forward to hearing from you!`;
 
 export function getProfile(slug: string) {
   return PROFILES.find((p) => p.slug === slug);
