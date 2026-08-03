@@ -3,13 +3,29 @@ export type Availability = "ready to spin" | "ready to host" | "currently unavai
 export const TAGS = [
   "dj",
   "promoter",
+  "manager",
   "venue owner",
+  "selector",
+  "collector",
+  "unexpected",
   "turntable culture",
   "digging",
   "eclectic",
   "soundtrack",
   "mixing laboratory",
 ] as const;
+
+/** Roles that always come first on a profile, in this exact order. */
+export const PRIORITY_TAGS = ["dj", "promoter", "manager", "venue owner"] as const;
+
+/** Sort tags so the role tags lead, then the rest in their original order. */
+export function sortTags(tags: string[]): string[] {
+  const rank = (t: string) => {
+    const i = PRIORITY_TAGS.indexOf(t.toLowerCase() as (typeof PRIORITY_TAGS)[number]);
+    return i === -1 ? PRIORITY_TAGS.length : i;
+  };
+  return [...tags].sort((a, b) => rank(a) - rank(b));
+}
 
 export const AVAILABILITY_OPTIONS: Availability[] = [
   "ready to spin",
