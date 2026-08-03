@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { getProfile, DRAFT_INVITE, statusList, type Profile } from "@/lib/rotation-data";
+import { getProfile, DRAFT_INVITE, sortTags, statusList, type Profile } from "@/lib/rotation-data";
 import { myProfileQueryOptions, profileBySlugQueryOptions } from "@/lib/profiles";
 import { MixWidget } from "@/components/MixWidget";
 import { useAuth } from "@/hooks/useAuth";
@@ -121,9 +121,7 @@ function ProfilePage() {
             {profile.city}, {profile.country}
           </p>
           <h1 className="mt-3 break-words font-display text-3xl sm:text-4xl">{profile.name}</h1>
-          <p className="label-mono mt-3 text-muted-foreground">
-            {statusList(profile).join(" · ")}
-          </p>
+          <p className="label-mono mt-3 font-bold text-primary">{statusList(profile).join(" · ")}</p>
 
           <p className="mt-8 text-lg leading-relaxed text-muted-foreground">{profile.about}</p>
 
@@ -159,8 +157,11 @@ function ProfilePage() {
             <section className="mt-10">
               <h2 className="label-mono text-foreground">identification tags and interests</h2>
               <div className="mt-3 flex flex-wrap gap-2">
-                {profile.tags.map((t: string) => (
-                  <span key={t} className="label-mono border border-border px-3 py-1.5">
+                {sortTags(profile.tags).map((t: string) => (
+                  <span
+                    key={t}
+                    className="label-mono border border-border px-3 py-1.5 font-bold text-primary"
+                  >
                     {t}
                   </span>
                 ))}
