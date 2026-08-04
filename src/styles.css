@@ -149,6 +149,35 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    position: relative;
+  }
+
+  /* Patterned riso-style backdrop: sits behind all content, kept low-contrast
+     so text, buttons and links stay fully legible. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-image: url("/__l5e/assets-v1/7b71d59c-9606-43ea-92cd-a985f6a96a85/rotation-pattern.jpg");
+    background-size: cover;
+    background-position: center;
+    opacity: 0.22;
+    pointer-events: none;
+  }
+
+  /* Paper wash on top of the pattern for contrast. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      ellipse at 50% 30%,
+      color-mix(in oklab, var(--paper) 88%, transparent),
+      color-mix(in oklab, var(--paper) 70%, transparent)
+    );
+    pointer-events: none;
   }
 
   h1,
