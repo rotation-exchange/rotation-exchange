@@ -108,6 +108,8 @@
 .dark {
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
+  --paper: oklch(0.129 0.042 264.695);
+  --ink: oklch(0.984 0.003 247.858);
   --card: oklch(0.208 0.042 265.755);
   --card-foreground: oklch(0.984 0.003 247.858);
   --popover: oklch(0.208 0.042 265.755);
@@ -152,31 +154,17 @@
     position: relative;
   }
 
-  /* Patterned riso-style backdrop: sits behind all content, kept low-contrast
-     so text, buttons and links stay fully legible. */
+  /* Vinyl-groove + stylus background. Kept at low opacity so it reads as a
+     pattern, not a wall, while keeping all text and buttons legible. */
   body::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -2;
-    background-image: url("/__l5e/assets-v1/7b71d59c-9606-43ea-92cd-a985f6a96a85/rotation-pattern.jpg");
+    background-image: url("/__l5e/assets-v1/1683a5c2-0bac-437d-ac2e-524d94c745a6/rotation-pattern.jpg");
     background-size: cover;
     background-position: center;
     opacity: 0.22;
-    pointer-events: none;
-  }
-
-  /* Paper wash on top of the pattern for contrast. */
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(
-      ellipse at 50% 30%,
-      color-mix(in oklab, var(--paper) 88%, transparent),
-      color-mix(in oklab, var(--paper) 70%, transparent)
-    );
     pointer-events: none;
   }
 
