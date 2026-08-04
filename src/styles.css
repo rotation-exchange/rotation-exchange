@@ -155,8 +155,7 @@
   }
 
   /* Vinyl-groove + stylus background. Kept at low opacity so it reads as a
-     pattern, not a wall; a light color overlay sits on top to keep all text
-     and buttons legible. */
+     pattern, not a wall; a subtle color tint sits on top to keep type sharp. */
   body::before {
     content: "";
     position: fixed;
@@ -165,17 +164,17 @@
     background-image: url("/__l5e/assets-v1/1683a5c2-0bac-437d-ac2e-524d94c745a6/rotation-pattern.jpg");
     background-size: cover;
     background-position: center;
-    opacity: 0.25;
+    opacity: 0.2;
     pointer-events: none;
   }
 
-  /* Solid color overlay (not a wash) to ensure type stays sharp. */
+  /* Subtle color tint — not a wash — to keep text and buttons legible. */
   body::after {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -1;
-    background-color: color-mix(in oklab, var(--background) 55%, transparent);
+    background-color: color-mix(in oklab, var(--background) 25%, transparent);
     pointer-events: none;
   }
 
