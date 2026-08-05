@@ -12,6 +12,16 @@ import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { MixWidget } from "@/components/MixWidget";
 
+/** Add https:// when a pasted link has no protocol, so the link actually works. */
+function withProtocol(url: string) {
+  const value = url.trim();
+  if (!value) return value;
+  if (/^https?:\/\//i.test(value)) return value;
+  if (/^\/\//.test(value)) return `https:${value}`;
+  if (/^mailto:|^tel:/i.test(value)) return value;
+  return `https://${value}`;
+}
+
 export const Route = createFileRoute("/_authenticated/bio")({
   head: () => ({
     meta: [
@@ -132,7 +142,9 @@ function BioPage() {
         about: about.trim(),
         photo_url: photoUrl,
         mixes: mixes.filter((m) => m.url.trim()).map((m) => ({ label: m.url, url: m.url })),
-        links: links.filter((l) => l.url.trim()).map((l) => ({ label: l.url, url: l.url })),
+        links: links
+          .filter((l) => l.url.trim())
+          .map((l) => ({ label: l.url.trim(), url: withProtocol(l.url) })),
         tags,
         availability: avail[0] ?? "ready to spin",
         availabilities: avail,
