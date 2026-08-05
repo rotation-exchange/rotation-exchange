@@ -95,7 +95,10 @@ function Index() {
             </div>
 
             {open && (
-              <ul className="mt-6 max-w-md border-t border-border">
+              <ul
+                key={open}
+                className="mt-6 max-w-md origin-top animate-in border-t border-border duration-300 slide-in-from-top-4 fade-in"
+              >
                 {(open === "create" ? CREATE_MENU : EXPLORE_MENU).map((item) => (
                   <li key={item.to}>
                     <Link
@@ -119,8 +122,8 @@ function Index() {
                 alt={s.alt}
                 width={1408}
                 height={1008}
-                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-1000 ${
-                  i === slide ? "opacity-100" : "opacity-0"
+                className={`absolute inset-0 h-full w-full rounded-lg object-contain transition-opacity duration-1000 ${
+                  i === slide ? "opacity-95" : "opacity-0"
                 }`}
               />
             ))}

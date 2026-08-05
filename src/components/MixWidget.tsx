@@ -24,13 +24,13 @@ export function MixWidget({ url }: { url: string }) {
 
   return (
     <div>
-      <div className="flex h-[42px] items-stretch border border-border">
+      <div className="flex h-[42px] items-stretch overflow-hidden rounded-lg border border-border">
       <button
         type="button"
         disabled={!embed}
         onClick={() => setPlaying((p) => !p)}
         aria-label={playing ? "Close mix player" : "Play mix"}
-        className="label-mono flex w-14 shrink-0 items-center justify-center border-r border-border text-muted-foreground transition-colors hover:text-primary disabled:opacity-40"
+        className="label-mono flex w-14 shrink-0 items-center justify-center rounded-l-lg border-r border-border text-muted-foreground transition-colors hover:text-primary disabled:opacity-40"
       >
         {playing ? "✕" : "▶"}
       </button>
@@ -52,7 +52,7 @@ export function MixWidget({ url }: { url: string }) {
           src={embed}
           allow="autoplay; encrypted-media; fullscreen"
           allowFullScreen
-          className="block h-[120px] w-full border border-t-0 border-border"
+          className="mt-2 block h-[120px] w-full rounded-lg border border-border"
         />
       )}
     </div>
