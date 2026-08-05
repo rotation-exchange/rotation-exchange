@@ -73,6 +73,8 @@ function ProfilePage() {
     const text = message.trim() || DRAFT_INVITE;
     setSending(true);
     const { error } = await supabase.from("invitations").insert({
+      thread_id: crypto.randomUUID(),
+      kind: "invite",
       sender_id: user.id,
       sender_name: myProfile?.name ?? user.email ?? "A selector",
       sender_slug: myProfile?.slug ?? "",

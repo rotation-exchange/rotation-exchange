@@ -114,7 +114,7 @@ function Index() {
             )}
           </div>
 
-          <div className="relative aspect-[1408/1008] w-full overflow-hidden">
+          <div className="relative aspect-[1408/1008] w-full overflow-hidden rounded-lg">
             {SLIDES.map((s, i) => (
               <img
                 key={s.src}
