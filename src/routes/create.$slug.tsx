@@ -62,30 +62,38 @@ function ProfilePage() {
       navigate({ to: "/auth" });
       return;
     }
-    if (!profile.userId) {
+    const recipientId = profile.userId;
+    if (!recipientId) {
       toast.error("This is an example profile — invites can only go to registered members");
       return;
     }
-    if (profile.userId === user.id) {
+    if (recipientId === user.id) {
       toast.error("That is your own profile");
       return;
     }
     const text = message.trim() || DRAFT_INVITE;
+    const invitationId = crypto.randomUUID();
     setSending(true);
-    const { error } = await supabase.from("invitations").insert({
-      thread_id: crypto.randomUUID(),
-      kind: "invite",
-      sender_id: user.id,
-      sender_name: myProfile?.name ?? user.email ?? "A selector",
-      sender_slug: myProfile?.slug ?? "",
-      recipient_id: profile.userId,
-      recipient_slug: profile.slug,
-      message: text,
-    } as never);
-    setSending(false);
-    if (error) return toast.error(error.message);
-    setMessage("");
-    toast.success(`Invite sent to ${profile.name}`);
+    try {
+      const { error } = await supabase.from("invitations").insert({
+        id: invitationId,
+        thread_id: invitationId,
+        kind: "invite",
+        sender_id: user.id,
+        sender_name: myProfile?.name?.trim() || user.email || "A selector",
+        sender_slug: myProfile?.slug || "",
+        recipient_id: recipientId,
+        recipient_slug: profile.slug,
+        message: text,
+      });
+      if (error) throw error;
+      setMessage("");
+      toast.success(`Invite sent to ${profile.name}`);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not send the invite");
+    } finally {
+      setSending(false);
+    }
   };
 
   if (!profile) {
