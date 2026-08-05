@@ -143,7 +143,7 @@ function ThreadItem({ thread }: { thread: Thread }) {
           onChange={(e) => setReply(e.target.value)}
           placeholder="Write your reply…"
           rows={4}
-          className="rounded-none"
+          className="rounded-lg"
         />
         <Button
           variant="hero"
