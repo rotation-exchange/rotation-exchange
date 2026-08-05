@@ -114,7 +114,7 @@ function ProfilePage() {
             <img
               src={profile.photoUrl}
               alt={`${profile.name}, selector in ${profile.city}`}
-              className="mt-8 aspect-square w-full max-w-[20rem] object-cover"
+              className="mt-8 aspect-square w-full max-w-[20rem] rounded-lg object-cover opacity-95"
             />
           )}
           <p className="label-mono mt-8 text-primary">
@@ -160,7 +160,7 @@ function ProfilePage() {
                 {sortTags(profile.tags).map((t: string) => (
                   <span
                     key={t}
-                    className="label-mono border border-border px-3 py-1.5 font-bold text-primary"
+                    className="label-mono rounded-lg border border-border px-3 py-1.5 font-bold text-primary"
                   >
                     {t}
                   </span>
@@ -170,7 +170,7 @@ function ProfilePage() {
           )}
         </article>
 
-        <aside className="h-fit min-w-0 border border-border bg-card p-5 sm:p-6 md:sticky md:top-10">
+        <aside className="h-fit min-w-0 rounded-lg border border-border bg-card/90 p-5 sm:p-6 md:sticky md:top-10">
           <h2 className="font-display text-2xl">Send invite</h2>
           <p className="label-mono mt-2 text-muted-foreground">to {profile.name}</p>
           <Textarea
@@ -178,7 +178,7 @@ function ProfilePage() {
             onChange={(e) => setMessage(e.target.value)}
             placeholder={DRAFT_INVITE}
             rows={9}
-            className="mt-5 rounded-none placeholder:text-muted-foreground/50"
+            className="mt-5 rounded-lg bg-card/60 placeholder:text-muted-foreground/50"
           />
           <Button
             variant="hero"

@@ -192,7 +192,7 @@ function BioPage() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your Name"
-            className="rounded-none"
+            className="rounded-lg"
           />
         </Field>
 
@@ -201,7 +201,7 @@ function BioPage() {
             value={city}
             onChange={(e) => setCity(e.target.value)}
             placeholder="Warsaw, Poland"
-            className="rounded-none"
+            className="rounded-lg"
           />
         </Field>
 
@@ -211,7 +211,7 @@ function BioPage() {
             onChange={(e) => setAbout(e.target.value)}
             rows={6}
             placeholder="What you play, where you play it, and what a night with you sounds like."
-            className="rounded-none"
+            className="rounded-lg"
           />
         </Field>
 
@@ -234,7 +234,7 @@ function BioPage() {
               Upload a photo
             </Button>
             {photo && (
-              <img src={photo} alt="Your profile" className="h-40 w-40 object-cover" />
+              <img src={photo} alt="Your profile" className="h-40 w-40 rounded-lg object-cover" />
             )}
           </div>
         </Field>
@@ -247,7 +247,7 @@ function BioPage() {
                   value={mix.url}
                   onChange={(e) => update(setMixes, i, e.target.value)}
                   placeholder="Mixcloud, SoundCloud or any mix URL"
-                  className="rounded-none"
+                  className="rounded-lg"
                 />
                 {mix.url.trim() && <MixWidget url={mix.url.trim()} />}
               </div>
@@ -270,7 +270,7 @@ function BioPage() {
                 value={link.url}
                 onChange={(e) => update(setLinks, i, e.target.value)}
                 placeholder="https://"
-                className="rounded-none"
+                className="rounded-lg"
               />
             ))}
           </div>
@@ -289,7 +289,7 @@ function BioPage() {
               <button
                 key={tag}
                 onClick={() => toggleTag(tag)}
-                className={`label-mono border px-3 py-2 transition-colors ${
+                className={`label-mono rounded-lg border px-3 py-2 transition-colors ${
                   tags.includes(tag)
                     ? "border-primary bg-primary text-primary-foreground"
                     : "border-border text-muted-foreground hover:border-foreground"

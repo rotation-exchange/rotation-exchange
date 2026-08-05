@@ -81,7 +81,7 @@ function AuthPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="rounded-none"
+            className="rounded-lg"
           />
           <Input
             type="password"
@@ -90,7 +90,7 @@ function AuthPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Password"
-            className="rounded-none"
+            className="rounded-lg"
           />
           <Button type="submit" variant="hero" size="wide" className="w-full" disabled={busy}>
             {mode === "signin" ? "Sign in" : "Sign up"}
