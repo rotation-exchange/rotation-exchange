@@ -61,9 +61,10 @@ function Index() {
   const [slide, setSlide] = useState(0);
 
   useEffect(() => {
-    const id = setInterval(() => setSlide((s) => (s + 1) % SLIDES.length), 5000);
-    return () => clearInterval(id);
-  }, []);
+    const duration = slide === 3 ? 10000 : 5000;
+    const id = setTimeout(() => setSlide((s) => (s + 1) % SLIDES.length), duration);
+    return () => clearTimeout(id);
+  }, [slide]);
 
   return (
     <div className="min-h-screen">
