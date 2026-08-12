@@ -52,7 +52,7 @@ const SLIDES = [
   },
   {
     src: flowerLogo,
-    alt: "Rotation logo: the Flower of Life pattern formed from overlapping 7-inch vinyl records",
+    alt: "Rotation is an exchange. It makes travelling easier for DJs and connects local music scenes across different cities — Flower of Life pattern formed from overlapping 7-inch vinyl records",
   },
 ] as const;
 
