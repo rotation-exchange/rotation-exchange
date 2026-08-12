@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import luggage from "@/assets/dj-luggage.jpg";
 import wordmark from "@/assets/rotation-wordmark.jpg";
 import routeMap from "@/assets/rotation-map.jpg";
+import flowerLogo from "@/assets/rotation-flower.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -48,6 +49,10 @@ const SLIDES = [
   {
     src: luggage,
     alt: "Illustration of an unpacked DJ backpack with vinyl records, headphones, a passport and travel tickets",
+  },
+  {
+    src: flowerLogo,
+    alt: "Rotation logo: the Flower of Life pattern formed from overlapping 7-inch vinyl records",
   },
 ] as const;
 
