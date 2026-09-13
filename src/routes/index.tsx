@@ -75,7 +75,7 @@ function Index() {
           <div className="min-w-0">
             <p className="label-mono text-primary">Rotation.city</p>
             <h1 className="mt-6 font-display text-3xl leading-[1.05] sm:text-4xl md:text-5xl">
-              Rotation connects people who create local music scenes.
+              Rotation connects people who create a local music scene.
             </h1>
             <p className="mt-8 max-w-md text-lg text-muted-foreground">
               Every Rotation begins in your own city.
@@ -143,7 +143,7 @@ function Index() {
               Rotation is for DJs who organise their own events and invite guest DJs to their city.
             </p>
             <p className="text-muted-foreground">
-              Create a Rotation, invite another DJ and become part of the network. One day, someone
+              Create your own Rotation, invite another DJ and become part of the network. One day, someone
               else may invite you. They might offer you a couch, breakfast or simply show you the
               B-side of their city.
             </p>
@@ -152,7 +152,7 @@ function Index() {
               spaces where music, people and local culture come together.
             </p>
             <p className="text-muted-foreground">
-              A Rotation is about music, hospitality and cultural exchange. It might mean offering a
+              Rotation is about music, hospitality and cultural exchange. It might mean offering a
               guest DJ a place to stay, sharing breakfast, visiting a record shop, walking through
               the city, or simply sharing some of your favourite places.
             </p>
