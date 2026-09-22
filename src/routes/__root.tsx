@@ -103,11 +103,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=JetBrains+Mono:wght@400;700&family=Work+Sans:ital,wght@0,300;0,400;0,600;1,400&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Rubik:ital,wght@0,300;0,400;0,500;1,400&display=swap",
       },
     ],
   }),
