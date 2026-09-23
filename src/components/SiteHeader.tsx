@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import logo from "@/assets/rotation-logo.png";
+import logo from "@/assets/rotation-mark.png";
 import { useAuth } from "@/hooks/useAuth";
 import { receivedInvitationsQueryOptions } from "@/lib/invitations";
 import { supabase } from "@/integrations/supabase/client";
