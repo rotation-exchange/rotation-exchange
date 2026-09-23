@@ -94,7 +94,7 @@ function Index() {
 
           {/* Graphic tile */}
           <section className="zine-tile md:col-span-4">
-            <span className="tape -right-6 top-3 rotate-[-12deg]" aria-hidden />
+            <span className="tape right-2 top-2 z-10 rotate-[-12deg]" aria-hidden />
             <div className="relative aspect-[1408/1008] w-full md:h-full md:aspect-auto">
               {SLIDES.map((s, i) => (
                 <img
