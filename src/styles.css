@@ -5,9 +5,9 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --font-display: "Space Mono", ui-monospace, monospace;
-  --font-sans: "Rubik", ui-sans-serif, system-ui;
-  --font-mono: "Space Mono", ui-monospace, monospace;
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui;
+  --font-sans: "Work Sans", ui-sans-serif, system-ui;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 /*
@@ -69,41 +69,40 @@
 
 :root {
   --radius: 0.25rem;
-  /* Noir & gold: #0d0d0d ground, #1a1a1a cards, #c9a84c gold, #f0d78c pale gold */
-  --background: oklch(0.155 0 0);
-  --foreground: oklch(0.885 0.075 90);
-  --card: oklch(0.215 0 0);
-  --card-foreground: oklch(0.885 0.075 90);
-  --popover: oklch(0.215 0 0);
-  --popover-foreground: oklch(0.885 0.075 90);
-  --primary: oklch(0.745 0.108 87);
-  --primary-foreground: oklch(0.155 0 0);
-  --secondary: oklch(0.26 0 0);
-  --secondary-foreground: oklch(0.885 0.075 90);
-  --muted: oklch(0.235 0 0);
-  --muted-foreground: oklch(0.73 0.045 90);
-  --accent: oklch(0.885 0.075 90);
-  --accent-foreground: oklch(0.155 0 0);
-  --destructive: oklch(0.58 0.2 27);
-  --destructive-foreground: oklch(0.96 0.01 90);
-  --border: oklch(0.745 0.108 87 / 28%);
-  --input: oklch(0.745 0.108 87 / 34%);
-  --ring: oklch(0.745 0.108 87);
-  --ink: oklch(0.155 0 0);
-  --paper: oklch(0.215 0 0);
-  --chart-1: oklch(0.745 0.108 87);
-  --chart-2: oklch(0.885 0.075 90);
-  --chart-3: oklch(0.6 0.09 87);
-  --chart-4: oklch(0.45 0.06 87);
-  --chart-5: oklch(0.32 0.03 87);
-  --sidebar: oklch(0.215 0 0);
-  --sidebar-foreground: oklch(0.885 0.075 90);
-  --sidebar-primary: oklch(0.745 0.108 87);
-  --sidebar-primary-foreground: oklch(0.155 0 0);
-  --sidebar-accent: oklch(0.26 0 0);
-  --sidebar-accent-foreground: oklch(0.885 0.075 90);
-  --sidebar-border: oklch(0.745 0.108 87 / 28%);
-  --sidebar-ring: oklch(0.745 0.108 87);
+  --background: oklch(0.968 0.017 88);
+  --foreground: oklch(0.19 0.012 60);
+  --card: oklch(0.985 0.012 88);
+  --card-foreground: oklch(0.19 0.012 60);
+  --popover: oklch(0.985 0.012 88);
+  --popover-foreground: oklch(0.19 0.012 60);
+  --primary: oklch(0.58 0.16 40);
+  --primary-foreground: oklch(0.985 0.012 88);
+  --secondary: oklch(0.6 0.055 220);
+  --secondary-foreground: oklch(0.985 0.012 88);
+  --muted: oklch(0.93 0.018 88);
+  --muted-foreground: oklch(0.48 0.02 70);
+  --accent: oklch(0.6 0.055 220);
+  --accent-foreground: oklch(0.985 0.012 88);
+  --destructive: oklch(0.55 0.2 27);
+  --destructive-foreground: oklch(0.985 0.012 88);
+  --border: oklch(0.86 0.02 80);
+  --input: oklch(0.86 0.02 80);
+  --ring: oklch(0.58 0.16 40);
+  --ink: oklch(0.19 0.012 60);
+  --paper: oklch(0.968 0.017 88);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
 }
 
 .dark {
@@ -155,19 +154,17 @@
     position: relative;
   }
 
-  /* Photocopied halftone ground: a fine dot screen plus a coarser offset
-     screen, so the black reads like xerox paper rather than flat pixels. */
+  /* Vinyl-groove + stylus background. Kept at low opacity so it reads as a
+     pattern, not a wall, while keeping all text and buttons legible. */
   body::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -2;
-    background-image:
-      radial-gradient(color-mix(in oklab, var(--primary) 55%, transparent) 0.6px, transparent 0.6px),
-      radial-gradient(color-mix(in oklab, var(--primary) 30%, transparent) 1px, transparent 1px);
-    background-size: 4px 4px, 13px 13px;
-    background-position: 0 0, 2px 3px;
-    opacity: 0.16;
+    background-image: url("/__l5e/assets-v1/e8f01dfe-850f-4d2a-b236-a5a135876900/rotation-pattern.jpg");
+    background-size: cover;
+    background-position: center;
+    opacity: 0.22;
     pointer-events: none;
   }
 
@@ -175,8 +172,7 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
   }
 }
 
@@ -185,37 +181,4 @@
   font-size: 0.7rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-}
-
-/* Zine tile: black card, hairline gold rule, halftone wash inside. */
-@utility zine-tile {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid color-mix(in oklab, var(--primary) 45%, transparent);
-  border-radius: var(--radius);
-  background-color: var(--card);
-
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image: radial-gradient(
-      color-mix(in oklab, var(--primary) 60%, transparent) 1px,
-      transparent 1px
-    );
-    background-size: 6px 6px;
-    opacity: 0.07;
-  }
-}
-
-/* Torn strip of masking tape, for corners of tiles. */
-@utility tape {
-  position: absolute;
-  height: 1.75rem;
-  width: 6rem;
-  background-color: color-mix(in oklab, var(--primary) 26%, transparent);
-  border-left: 1px solid color-mix(in oklab, var(--primary) 45%, transparent);
-  border-right: 1px solid color-mix(in oklab, var(--primary) 45%, transparent);
-  pointer-events: none;
 }
