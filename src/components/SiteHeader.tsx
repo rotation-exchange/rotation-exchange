@@ -24,7 +24,7 @@ export function SiteHeader() {
       <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 px-4 py-4 sm:flex sm:justify-between sm:px-6 sm:py-5">
         <Link to="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
           <img src={logo} alt="Rotation logo: a stack of vinyl records with a passport and ticket" width={40} height={40} className="h-8 w-8 shrink-0 sm:h-10 sm:w-10" />
-          <span className="truncate font-display text-lg font-bold tracking-tight sm:text-xl">Rotation</span>
+          <span className="truncate font-display text-lg font-bold uppercase tracking-tight text-primary sm:text-xl">Rotation</span>
         </Link>
         <nav className="label-mono col-span-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-muted-foreground sm:col-span-1 sm:gap-x-6 sm:text-xs">
           <Link to="/create" className="hover:text-primary">Create</Link>
