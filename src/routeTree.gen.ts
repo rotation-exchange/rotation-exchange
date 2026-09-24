@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as V2RouteImport } from './routes/v2'
 import { Route as AuthenticatedAvailabilityRouteImport } from './routes/_authenticated/availability'
 import { Route as AuthenticatedBioRouteImport } from './routes/_authenticated/bio'
 import { Route as AuthenticatedInvitationsRouteImport } from './routes/_authenticated/invitations'
@@ -33,6 +34,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const V2Route = V2RouteImport.update({
+  id: '/v2',
+  path: '/v2',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAvailabilityRoute =
@@ -81,6 +87,7 @@ const ExploreDjsRoute = ExploreDjsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/v2': typeof V2Route
   '/availability': typeof AuthenticatedAvailabilityRoute
   '/bio': typeof AuthenticatedBioRoute
   '/invitations': typeof AuthenticatedInvitationsRoute
@@ -93,6 +100,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/v2': typeof V2Route
   '/availability': typeof AuthenticatedAvailabilityRoute
   '/bio': typeof AuthenticatedBioRoute
   '/invitations': typeof AuthenticatedInvitationsRoute
@@ -107,6 +115,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/v2': typeof V2Route
   '/_authenticated/availability': typeof AuthenticatedAvailabilityRoute
   '/_authenticated/bio': typeof AuthenticatedBioRoute
   '/_authenticated/invitations': typeof AuthenticatedInvitationsRoute
@@ -121,6 +130,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/v2'
     | '/availability'
     | '/bio'
     | '/invitations'
@@ -133,6 +143,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/v2'
     | '/availability'
     | '/bio'
     | '/invitations'
@@ -146,6 +157,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/v2'
     | '/_authenticated/availability'
     | '/_authenticated/bio'
     | '/_authenticated/invitations'
@@ -160,6 +172,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  V2Route: typeof V2Route
   CreateSlugRoute: typeof CreateSlugRoute
   ExploreCitiesRoute: typeof ExploreCitiesRoute
   ExploreDjsRoute: typeof ExploreDjsRoute
@@ -188,6 +201,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/v2': {
+      id: '/v2'
+      path: '/v2'
+      fullPath: '/v2'
+      preLoaderRoute: typeof V2RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/availability': {
@@ -268,6 +288,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  V2Route: V2Route,
   CreateSlugRoute: CreateSlugRoute,
   ExploreCitiesRoute: ExploreCitiesRoute,
   ExploreDjsRoute: ExploreDjsRoute,
