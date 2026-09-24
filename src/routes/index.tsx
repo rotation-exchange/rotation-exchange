@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
+import { ViewSwitcher } from "@/components/ViewSwitcher";
 import { Button } from "@/components/ui/button";
+import { siteContent } from "@/data/siteContent";
 import luggage from "@/assets/dj-luggage.jpg";
 import wordmark from "@/assets/rotation-wordmark.jpg";
 import routeMap from "@/assets/rotation-map.jpg";
@@ -10,49 +12,40 @@ import flowerLogo from "@/assets/rotation-flower.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Rotation — connecting local music scenes" },
+      { title: siteContent.metadata.title },
       {
         name: "description",
         content:
-          "Every Rotation begins in your own city. Invite a guest. Share your scene. Discover another.",
+          siteContent.metadata.description,
       },
-      { property: "og:title", content: "Rotation — connecting local music scenes" },
+      { property: "og:title", content: siteContent.metadata.title },
       {
         property: "og:description",
-        content: "Every Rotation begins in your own city. Invite a guest. Share your scene. Discover another.",
+        content: siteContent.metadata.description,
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,
 });
 
-const CREATE_MENU = [
-  { label: "create a Rotation", to: "/create" },
-  { label: "my profile", to: "/bio" },
-  { label: "my availability", to: "/availability" },
-] as const;
-
-const EXPLORE_MENU = [
-  { label: "profiles", to: "/explore/djs" },
-  { label: "rotation residents by city", to: "/explore/cities" },
-] as const;
-
 const SLIDES = [
   {
     src: wordmark,
-    alt: "Rotation logo: a stack of vinyl records with a passport and travel ticket, with the word Rotation beneath",
+    alt: siteContent.images.wordmarkAlt,
   },
   {
     src: routeMap,
-    alt: "Illustrated railway station departure board listing times, cities and dates of upcoming Rotations",
+    alt: siteContent.images.departuresAlt,
   },
   {
     src: luggage,
-    alt: "Illustration of an unpacked DJ backpack with vinyl records, headphones, a passport and travel tickets",
+    alt: siteContent.images.luggageAlt,
   },
   {
     src: flowerLogo,
-    alt: "Rotation is an exchange. It makes travelling easier for DJs and connects local music scenes across different cities — Flower of Life pattern formed from overlapping 7-inch vinyl records",
+    alt: siteContent.images.flowerAlt,
   },
 ] as const;
 
@@ -73,14 +66,14 @@ function Index() {
       <main className="mx-auto max-w-6xl px-4 sm:px-6">
         <section className="grid gap-10 py-12 md:grid-cols-2 md:items-center md:py-24">
           <div className="min-w-0">
-            <p className="label-mono text-primary">Rotation.city</p>
+            <p className="label-mono text-primary">{siteContent.brand.domain}</p>
             <h1 className="mt-6 font-display text-3xl leading-[1.05] sm:text-4xl md:text-5xl">
-              Rotation connects people who create a local music scene.
+              {siteContent.hero.dayTitle}
             </h1>
             <p className="mt-8 max-w-md text-lg text-muted-foreground">
-              Every Rotation begins in your own city.
+              {siteContent.hero.lineOne}
               <br />
-              Invite a guest. Share your scene. Discover another.
+              {siteContent.hero.lineTwo}
             </p>
 
             <div className="mt-10 flex flex-wrap gap-3">
@@ -89,14 +82,14 @@ function Index() {
                 size="wide"
                 onClick={() => setOpen(open === "create" ? null : "create")}
               >
-                Create a Rotation
+                {siteContent.hero.createButton}
               </Button>
               <Button
                 variant="ink"
                 size="wide"
                 onClick={() => setOpen(open === "explore" ? null : "explore")}
               >
-                Explore the Scene
+                {siteContent.hero.exploreButton}
               </Button>
             </div>
 
@@ -105,7 +98,7 @@ function Index() {
                 key={open}
                 className="mt-6 max-w-md origin-top animate-in border-t border-border duration-300 slide-in-from-top-4 fade-in"
               >
-                {(open === "create" ? CREATE_MENU : EXPLORE_MENU).map((item) => (
+                {(open === "create" ? siteContent.createMenu : siteContent.exploreMenu).map((item) => (
                   <li key={item.to}>
                     <Link
                       to={item.to}
@@ -137,34 +130,21 @@ function Index() {
         </section>
 
         <section className="border-t border-border py-12 md:py-24">
-          <h2 className="font-display text-2xl sm:text-3xl md:text-4xl">Who is Rotation for?</h2>
+          <h2 className="font-display text-2xl sm:text-3xl md:text-4xl">{siteContent.about.heading}</h2>
           <div className="mt-10 grid gap-8 md:grid-cols-2">
-            <p className="text-muted-foreground">
-              Rotation is for DJs who organise their own events and invite guest DJs to their city.
-            </p>
-            <p className="text-muted-foreground">
-              Create your own Rotation, invite another DJ and become part of the network. One day, someone
-              else may invite you. They might offer you a couch, breakfast or simply show you the
-              B-side of their city.
-            </p>
-            <p className="text-muted-foreground">
-              It is also for promoters and venue managers who curate music programmes and create
-              spaces where music, people and local culture come together.
-            </p>
-            <p className="text-muted-foreground">
-              Rotation is about music, hospitality and cultural exchange. It might mean offering a
-              guest DJ a place to stay, sharing breakfast, visiting a record shop, walking through
-              the city, or simply sharing some of your favourite places.
-            </p>
+            {siteContent.about.paragraphs.map((paragraph) => (
+              <p key={paragraph} className="text-muted-foreground">{paragraph}</p>
+            ))}
           </div>
         </section>
       </main>
 
       <footer className="border-t border-border py-8">
         <p className="label-mono mx-auto max-w-6xl px-4 text-muted-foreground sm:px-6">
-          Rotation.city — the B-side of your city
+          {siteContent.footer.tagline}
         </p>
       </footer>
+      <ViewSwitcher view="day" />
     </div>
   );
 }
