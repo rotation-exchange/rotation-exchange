@@ -44,7 +44,7 @@ export const siteContent = {
       "Illustration of an unpacked DJ backpack with vinyl records, headphones, a passport and travel tickets",
     flowerAlt:
       "Rotation is an exchange. It makes travelling easier for DJs and connects local music scenes across different cities — Flower of Life pattern formed from overlapping 7-inch vinyl records",
-    nightLogoAlt: "Flower of Life pattern formed from seven 7-inch vinyl records",
+    nightLogoAlt: "Stack of vinyl records in sleeves with a passport and boarding pass",
   },
   about: {
     heading: "Who is Rotation for?",

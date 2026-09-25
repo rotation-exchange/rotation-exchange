@@ -3,7 +3,7 @@ import { useState } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ViewSwitcher } from "@/components/ViewSwitcher";
 import { siteContent } from "@/data/siteContent";
-import nightLogo from "@/assets/zine-flower.jpg.asset.json";
+import nightLogo from "@/assets/rotation-mark.png.asset.json";
 
 export const Route = createFileRoute("/v2")({
   head: () => ({
@@ -46,13 +46,13 @@ function NightView() {
 
           <section className="night-tile md:col-span-4">
             <span className="night-tape right-2 top-2 z-10 rotate-[-12deg]" aria-hidden />
-            <div className="relative aspect-[1408/1008] w-full md:h-full md:aspect-auto">
+            <div className="relative flex aspect-square w-full items-center justify-center p-4 md:h-full md:aspect-auto md:p-6">
               <img
                 src={nightLogo.url}
                 alt={siteContent.images.nightLogoAlt}
-                width={1408}
-                height={1008}
-                className="absolute inset-0 h-full w-full object-cover"
+                width={816}
+                height={816}
+                className="h-full w-full object-contain"
               />
             </div>
           </section>
