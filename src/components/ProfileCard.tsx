@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { statusList, type Profile } from "@/lib/rotation-data";
+import { CityIcon } from "@/components/CityIcon";
 
 export function ProfileRow({ profile }: { profile: Profile }) {
   return (
