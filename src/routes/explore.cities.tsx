@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ProfileRow } from "@/components/ProfileCard";
+import { CityIcon } from "@/components/CityIcon";
 import { PROFILES, isOpen, type Profile } from "@/lib/rotation-data";
 import { profilesQueryOptions } from "@/lib/profiles";
 
@@ -35,7 +36,8 @@ function CitiesPage() {
         <div className="mt-10 space-y-10">
           {Object.entries(byCity).map(([city, profiles]) => (
             <section key={city}>
-              <h2 className="label-mono border-b border-foreground pb-2 text-foreground">
+              <h2 className="label-mono flex items-center gap-2 border-b border-foreground pb-2 text-foreground">
+                <CityIcon className="h-4 w-4 shrink-0 text-primary" />
                 {city}
               </h2>
               {profiles.map((p) => (
