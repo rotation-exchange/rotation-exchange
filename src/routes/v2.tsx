@@ -76,8 +76,18 @@ function NightView() {
               <h2 className="inline-block self-start border-b-2 border-primary pb-2 text-xl uppercase md:text-2xl">
                 {siteContent.about.heading}
               </h2>
-              <div className="grid gap-6 text-muted-foreground md:col-span-2 md:grid-cols-2">
-                {siteContent.about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              <div className="grid gap-6 md:col-span-2">
+                <ul className="grid gap-6 md:grid-cols-3">
+                  {siteContent.about.audience.map((item, i) => (
+                    <li key={item} className="text-foreground/90">
+                      <span className="label-mono block font-bold text-primary">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="mt-3 block">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="grid gap-6 text-muted-foreground md:grid-cols-2">
+                  {siteContent.about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                </div>
               </div>
             </div>
           </section>
