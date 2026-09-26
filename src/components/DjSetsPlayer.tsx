@@ -55,7 +55,7 @@ export function DjSetsPlayer() {
 
   const random = (exclude?: number | null) => {
     if (tracks.length <= 1) return 0;
-    let i = exclude ?? -1;
+    let i = Math.floor(Math.random() * tracks.length);
     while (i === exclude) i = Math.floor(Math.random() * tracks.length);
     return i;
   };
