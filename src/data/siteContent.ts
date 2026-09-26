@@ -49,6 +49,11 @@ export const siteContent = {
   about: {
     heading: "Who is Rotation for?",
     nightBackdrop: "WHO?",
+    audience: [
+      "Touring DJs looking to anchor new regions through community exchange and hospitality.",
+      "Resident DJs who want to host guest DJs in their home city.",
+      "Independent promoters building circuits.",
+    ],
     paragraphs: [
       "Rotation is for DJs who organise their own events and invite guest DJs to their city.",
       "Create your own Rotation, invite another DJ and become part of the network. One day, someone else may invite you. They might offer you a couch, breakfast or simply show you the B-side of their city.",
