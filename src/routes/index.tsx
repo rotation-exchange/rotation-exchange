@@ -131,6 +131,14 @@ function Index() {
 
         <section className="border-t border-border py-12 md:py-24">
           <h2 className="font-display text-2xl sm:text-3xl md:text-4xl">{siteContent.about.heading}</h2>
+          <ul className="mt-10 grid gap-8 md:grid-cols-3">
+            {siteContent.about.audience.map((item, i) => (
+              <li key={item} className="text-muted-foreground">
+                <span className="label-mono block font-bold text-primary">{String(i + 1).padStart(2, "0")}</span>
+                <span className="mt-3 block">{item}</span>
+              </li>
+            ))}
+          </ul>
           <div className="mt-10 grid gap-8 md:grid-cols-2">
             {siteContent.about.paragraphs.map((paragraph) => (
               <p key={paragraph} className="text-muted-foreground">{paragraph}</p>
