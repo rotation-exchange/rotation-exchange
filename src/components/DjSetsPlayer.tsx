@@ -117,9 +117,14 @@ export function DjSetsPlayer() {
         </ul>
       )}
       {embed && playing && (
-        <iframe key={track.url} title={`Mix by ${track.name}`} src={embed}
-          allow="autoplay; encrypted-media"
-          className="pointer-events-none absolute h-px w-px opacity-0" />
+        <div className="absolute bottom-full right-0 mb-2 w-[min(20rem,calc(100vw-2rem))] overflow-hidden rounded-lg border border-border/70 bg-background/90 shadow-lg backdrop-blur-md">
+          <p className="px-3 pt-2 text-xs text-muted-foreground sm:hidden">
+            Tap ▶ in the player to start sound
+          </p>
+          <iframe key={track.url} title={`Mix by ${track.name}`} src={embed}
+            allow="autoplay; encrypted-media; fullscreen"
+            className={`block w-full ${/youtube|youtu\.be/.test(track.url) ? "h-40" : /soundcloud/.test(track.url) ? "h-[120px]" : "h-[60px]"}`} />
+        </div>
       )}
     </div>
   );
