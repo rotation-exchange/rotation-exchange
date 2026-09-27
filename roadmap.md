@@ -5,3 +5,5 @@
 - [x] Centralize visible homepage copy for both views.
 - [x] Add the floating Day/Night switcher.
 - [x] Verify both views on desktop and mobile.
+- [x] Fix DJ sets sound on Android/iPad.
+- [x] Show the mix window below the player, not above.
