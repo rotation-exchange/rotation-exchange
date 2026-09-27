@@ -105,11 +105,17 @@ export function DjSetsPlayer() {
     }
     loadScApi()
       .then(() => {
-        const iframe = scIframeRef.current;
-        if (iframe && window.SC) {
-          scWidgetRef.current = window.SC.Widget(iframe);
-          scWidgetRef.current.play();
-        }
+        // The iframe mounts right after this tap handler sets state, so retry briefly.
+        const tryInit = (attempts: number) => {
+          const iframe = scIframeRef.current;
+          if (iframe && window.SC) {
+            scWidgetRef.current = window.SC.Widget(iframe);
+            scWidgetRef.current.play();
+          } else if (attempts > 0) {
+            setTimeout(() => tryInit(attempts - 1), 150);
+          }
+        };
+        tryInit(10);
       })
       .catch((err) => console.error("SoundCloud widget init failed:", err));
   };
