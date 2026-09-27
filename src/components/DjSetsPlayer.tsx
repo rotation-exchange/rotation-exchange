@@ -22,7 +22,37 @@ function embedUrl(url: string): string | null {
 }
 
 const isAudioFile = (url: string) => /\.(mp3|m4a|ogg|wav|aac)(\?|$)/i.test(url);
+const isSoundCloud = (url: string) => /soundcloud\.com/.test(url);
 const isPlayable = (url: string) => /^https?:\/\//.test(url) && (isAudioFile(url) || !!embedUrl(url));
+
+// SoundCloud Widget API lets us call play() from our own button's tap handler,
+// which counts as a user gesture and skips the mobile "Listen in browser" screen.
+declare global {
+  interface Window {
+    SC?: {
+      Widget: (el: HTMLIFrameElement) => {
+        play: () => void;
+        pause: () => void;
+        bind: (event: string, cb: () => void) => void;
+      };
+    };
+  }
+}
+
+let scApiPromise: Promise<void> | null = null;
+function loadScApi(): Promise<void> {
+  if (window.SC) return Promise.resolve();
+  if (!scApiPromise) {
+    scApiPromise = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "https://w.soundcloud.com/player/api.js";
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error("SoundCloud API failed to load"));
+      document.head.appendChild(s);
+    });
+  }
+  return scApiPromise;
+}
 
 export const frameClass =
   "rounded-full border border-border/70 bg-background/75 shadow-lg backdrop-blur-md";
@@ -42,6 +72,8 @@ export function DjSetsPlayer() {
   const [playing, setPlaying] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const scIframeRef = useRef<HTMLIFrameElement | null>(null);
+  const scWidgetRef = useRef<ReturnType<NonNullable<typeof window.SC>["Widget"]> | null>(null);
   const track = index !== null ? tracks[index] : undefined;
 
   useEffect(() => () => audioRef.current?.pause(), []);
@@ -62,6 +94,32 @@ export function DjSetsPlayer() {
       });
   };
 
+  // Must be called synchronously inside the tap handler: the user gesture is
+  // what lets SoundCloud start playing in the browser instead of showing the
+  // "Play on SoundCloud / Listen in browser" interstitial.
+  const playSoundCloud = () => {
+    const widget = scWidgetRef.current;
+    if (widget) {
+      widget.play();
+      return;
+    }
+    loadScApi()
+      .then(() => {
+        // The iframe mounts right after this tap handler sets state, so retry briefly.
+        const tryInit = (attempts: number) => {
+          const iframe = scIframeRef.current;
+          if (iframe && window.SC) {
+            scWidgetRef.current = window.SC.Widget(iframe);
+            scWidgetRef.current.play();
+          } else if (attempts > 0) {
+            setTimeout(() => tryInit(attempts - 1), 150);
+          }
+        };
+        tryInit(10);
+      })
+      .catch((err) => console.error("SoundCloud widget init failed:", err));
+  };
+
   const random = (exclude?: number | null) => {
     if (tracks.length <= 1) return 0;
     let i = Math.floor(Math.random() * tracks.length);
@@ -77,6 +135,7 @@ export function DjSetsPlayer() {
     setIndex(i);
     setPlaying(true);
     setMenuOpen(false);
+    if (isSoundCloud(t.url)) playSoundCloud();
   };
 
   const toggle = () => {
@@ -86,6 +145,14 @@ export function DjSetsPlayer() {
         audioRef.current?.pause();
         setPlaying(false);
       } else playDirect(track.url);
+    } else if (isSoundCloud(track.url)) {
+      if (playing) {
+        scWidgetRef.current?.pause();
+        setPlaying(false);
+      } else {
+        playSoundCloud();
+        setPlaying(true);
+      }
     } else setPlaying((p) => !p);
   };
 
@@ -144,9 +211,14 @@ export function DjSetsPlayer() {
           <p className="px-3 pt-2 text-xs text-muted-foreground">
             No sound on phone? Tap ▶ in this player.
           </p>
-          <iframe key={track.url} title={`Mix by ${track.name}`} src={embed}
+          <iframe
+            key={track.url}
+            ref={isSoundCloud(track.url) ? scIframeRef : undefined}
+            title={`Mix by ${track.name}`}
+            src={embed}
             allow="autoplay; encrypted-media; fullscreen"
-            className={`block w-full ${/youtube|youtu\.be/.test(track.url) ? "h-40" : "h-[120px]"}`} />
+            className={`block w-full ${/youtube|youtu\.be/.test(track.url) ? "h-40" : "h-[120px]"}`}
+          />
         </div>
       )}
     </div>
