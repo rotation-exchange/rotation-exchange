@@ -139,8 +139,8 @@ export function DjSetsPlayer() {
           )}
         </div>
       )}
-      {embed && track && (
-        <div className={`w-[min(20rem,calc(100vw-2rem))] overflow-hidden rounded-lg border border-border/70 bg-background/90 shadow-lg backdrop-blur-md ${playing ? "" : "hidden"}`}>
+      {embed && track && playing && (
+        <div className={`w-[min(20rem,calc(100vw-2rem))] overflow-hidden rounded-lg border border-border/70 bg-background/90 shadow-lg backdrop-blur-md`}>
           <p className="px-3 pt-2 text-xs text-muted-foreground">
             No sound on phone? Tap ▶ in this player.
           </p>
