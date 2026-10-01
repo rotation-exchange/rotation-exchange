@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
-import { ViewSwitcher } from "@/components/ViewSwitcher";
 import { siteContent } from "@/data/siteContent";
 import nightLogo from "@/assets/rotation-mark.png.asset.json";
 
@@ -23,7 +22,7 @@ function NightView() {
   const [open, setOpen] = useState<"create" | "explore" | null>(null);
 
   return (
-    <div className="night-view min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground">
       <SiteHeader variant="night" />
 
       <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
@@ -98,7 +97,6 @@ function NightView() {
           </footer>
         </div>
       </main>
-      <ViewSwitcher view="night" />
     </div>
   );
 }

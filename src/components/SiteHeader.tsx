@@ -6,8 +6,11 @@ import { useAuth } from "@/hooks/useAuth";
 import { receivedInvitationsQueryOptions } from "@/lib/invitations";
 import { supabase } from "@/integrations/supabase/client";
 import { siteContent } from "@/data/siteContent";
+import { useViewMode } from "@/components/ViewMode";
 
-export function SiteHeader({ variant = "day" }: { variant?: "day" | "night" }) {
+export function SiteHeader({ variant: requestedVariant }: { variant?: "day" | "night" }) {
+  const { view } = useViewMode();
+  const variant = requestedVariant ?? view;
   const { user } = useAuth();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -24,7 +27,7 @@ export function SiteHeader({ variant = "day" }: { variant?: "day" | "night" }) {
   return (
     <header className="border-b border-border">
       <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 px-4 py-4 sm:flex sm:justify-between sm:px-6 sm:py-5">
-        <Link to="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
+        <Link to={variant === "night" ? "/v2" : "/"} className="flex min-w-0 items-center gap-2 sm:gap-3">
           <img src={variant === "night" ? nightLogo.url : logo} alt={siteContent.brand.logoAlt} width={40} height={40} className="h-8 w-8 shrink-0 sm:h-10 sm:w-10" />
           <span className={variant === "night" ? "truncate font-display text-lg font-bold uppercase text-primary sm:text-xl" : "truncate font-display text-lg font-bold sm:text-xl"}>{siteContent.brand.name}</span>
         </Link>

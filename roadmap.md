@@ -7,3 +7,5 @@
 - [x] Verify both views on desktop and mobile.
 - [x] Fix DJ sets sound on Android/iPad.
 - [x] Show the mix window below the player, not above.
+- [x] Enlarge the DJ profile selector arrow for mobile.
+- [x] Keep the selected Day/Night View across all subpages.

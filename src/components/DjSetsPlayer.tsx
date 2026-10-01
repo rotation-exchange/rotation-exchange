@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Pause, Play, SkipBack, SkipForward } from "lucide-react";
+import { ChevronDown, Pause, Play, SkipBack, SkipForward } from "lucide-react";
 import { profilesQueryOptions } from "@/lib/profiles";
 
 type Track = { name: string; slug: string; url: string };
@@ -177,19 +177,20 @@ export function DjSetsPlayer() {
         <div className="relative">
           <div className={`${frameClass} flex h-11 items-center gap-0.5 px-1.5`}>
             <button type="button" aria-label="Previous mix" className={btn}
-              onClick={() => start(tracks.length > 1 ? (index! - 1 + tracks.length) % tracks.length : 0)}>
+              onClick={() => start(tracks.length > 1 ? ((index ?? 0) - 1 + tracks.length) % tracks.length : 0)}>
               <SkipBack className="h-4 w-4" />
             </button>
             <button type="button" aria-label={playing ? "Pause" : "Play"} className={btn} onClick={toggle}>
               {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
             </button>
             <button type="button" aria-label="Next mix" className={btn}
-              onClick={() => start((index! + 1) % tracks.length)}>
+              onClick={() => start(((index ?? 0) + 1) % tracks.length)}>
               <SkipForward className="h-4 w-4" />
             </button>
-            <button type="button" aria-expanded={menuOpen} onClick={() => setMenuOpen((o) => !o)}
-              className="flex h-9 max-w-[10rem] items-center gap-1 truncate rounded-full px-3 text-sm font-medium hover:bg-muted">
-              <span className="truncate">{track.name}</span><span aria-hidden>▾</span>
+            <button type="button" aria-label="Choose profile" aria-expanded={menuOpen} onClick={() => setMenuOpen((o) => !o)}
+              className="flex h-10 max-w-[12rem] items-center gap-2 truncate rounded-full py-1 pl-3 pr-2 text-sm font-medium hover:bg-muted">
+              <span className="truncate">{track.name}</span>
+              <ChevronDown aria-hidden className={`h-6 w-6 shrink-0 stroke-[2.5] transition-transform ${menuOpen ? "rotate-180" : ""}`} />
             </button>
           </div>
           {menuOpen && (
