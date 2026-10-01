@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
-import { ViewSwitcher } from "@/components/ViewSwitcher";
 import { Button } from "@/components/ui/button";
 import { siteContent } from "@/data/siteContent";
 import luggage from "@/assets/dj-luggage.jpg";
@@ -152,7 +151,6 @@ function Index() {
           {siteContent.footer.tagline}
         </p>
       </footer>
-      <ViewSwitcher view="day" />
     </div>
   );
 }

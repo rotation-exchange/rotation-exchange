@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Pause, Play, SkipBack, SkipForward } from "lucide-react";
+import { ChevronDown, Pause, Play, SkipBack, SkipForward } from "lucide-react";
 import { profilesQueryOptions } from "@/lib/profiles";
 
 type Track = { name: string; slug: string; url: string };
@@ -187,9 +187,10 @@ export function DjSetsPlayer() {
               onClick={() => start((index! + 1) % tracks.length)}>
               <SkipForward className="h-4 w-4" />
             </button>
-            <button type="button" aria-expanded={menuOpen} onClick={() => setMenuOpen((o) => !o)}
-              className="flex h-9 max-w-[10rem] items-center gap-1 truncate rounded-full px-3 text-sm font-medium hover:bg-muted">
-              <span className="truncate">{track.name}</span><span aria-hidden>▾</span>
+            <button type="button" aria-label="Choose profile" aria-expanded={menuOpen} onClick={() => setMenuOpen((o) => !o)}
+              className="flex h-10 max-w-[12rem] items-center gap-2 truncate rounded-full py-1 pl-3 pr-2 text-sm font-medium hover:bg-muted">
+              <span className="truncate">{track.name}</span>
+              <ChevronDown aria-hidden className={`h-6 w-6 shrink-0 stroke-[2.5] transition-transform ${menuOpen ? "rotate-180" : ""}`} />
             </button>
           </div>
           {menuOpen && (
