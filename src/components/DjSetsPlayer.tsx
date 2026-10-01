@@ -177,14 +177,14 @@ export function DjSetsPlayer() {
         <div className="relative">
           <div className={`${frameClass} flex h-11 items-center gap-0.5 px-1.5`}>
             <button type="button" aria-label="Previous mix" className={btn}
-              onClick={() => start(tracks.length > 1 ? (index! - 1 + tracks.length) % tracks.length : 0)}>
+              onClick={() => start(tracks.length > 1 ? ((index ?? 0) - 1 + tracks.length) % tracks.length : 0)}>
               <SkipBack className="h-4 w-4" />
             </button>
             <button type="button" aria-label={playing ? "Pause" : "Play"} className={btn} onClick={toggle}>
               {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
             </button>
             <button type="button" aria-label="Next mix" className={btn}
-              onClick={() => start((index! + 1) % tracks.length)}>
+              onClick={() => start(((index ?? 0) + 1) % tracks.length)}>
               <SkipForward className="h-4 w-4" />
             </button>
             <button type="button" aria-label="Choose profile" aria-expanded={menuOpen} onClick={() => setMenuOpen((o) => !o)}
