@@ -44,7 +44,7 @@ export function ViewModeProvider({ children }: { children: ReactNode }) {
 
   return (
     <ViewModeContext.Provider value={{ view, setView }}>
-      <div className={`${view === "night" ? "night-view" : ""} min-h-screen bg-background text-foreground`}>
+      <div className={`${view === "night" ? "night-view bg-background" : ""} min-h-screen text-foreground`}>
         {children}
         <ViewSwitcher />
       </div>
