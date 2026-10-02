@@ -180,7 +180,7 @@ export function DjSetsPlayer() {
               onClick={() => start(tracks.length > 1 ? ((index ?? 0) - 1 + tracks.length) % tracks.length : 0)}>
               <SkipBack className="h-4 w-4" />
             </button>
-            <button type="button" aria-label={playing ? "Pause" : "Play"} className={btn} onClick={toggle}>
+            <button type="button" aria-label={playing ? "Stop" : "Play"} className={btn} onClick={toggle}>
               {playing ? <Square className="h-4 w-4 fill-current" /> : <Play className="h-4 w-4" />}
             </button>
             <button type="button" aria-label="Next mix" className={btn}
