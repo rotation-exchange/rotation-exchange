@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ChevronDown, Pause, Play, SkipBack, SkipForward } from "lucide-react";
+import { ChevronDown, Play, SkipBack, SkipForward, Square } from "lucide-react";
 import { profilesQueryOptions } from "@/lib/profiles";
 
 type Track = { name: string; slug: string; url: string };
@@ -180,8 +180,8 @@ export function DjSetsPlayer() {
               onClick={() => start(tracks.length > 1 ? ((index ?? 0) - 1 + tracks.length) % tracks.length : 0)}>
               <SkipBack className="h-4 w-4" />
             </button>
-            <button type="button" aria-label={playing ? "Pause" : "Play"} className={btn} onClick={toggle}>
-              {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+            <button type="button" aria-label={playing ? "Stop" : "Play"} className={btn} onClick={toggle}>
+              {playing ? <Square className="h-4 w-4 fill-current" /> : <Play className="h-4 w-4" />}
             </button>
             <button type="button" aria-label="Next mix" className={btn}
               onClick={() => start(((index ?? 0) + 1) % tracks.length)}>
