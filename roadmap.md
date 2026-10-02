@@ -9,3 +9,4 @@
 - [x] Show the mix window below the player, not above.
 - [x] Enlarge the DJ profile selector arrow for mobile.
 - [x] Keep the selected Day/Night View across all subpages.
+- [ ] Show a stop icon instead of pause while the DJ sets player is active.
