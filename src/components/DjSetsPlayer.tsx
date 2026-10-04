@@ -75,6 +75,7 @@ export function DjSetsPlayer() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const scIframeRef = useRef<HTMLIFrameElement | null>(null);
   const scWidgetRef = useRef<ReturnType<NonNullable<typeof window.SC>["Widget"]> | null>(null);
+  const scPlaybackAttemptRef = useRef(0);
   const track = index !== null ? tracks[index] : undefined;
 
   useEffect(() => () => audioRef.current?.pause(), []);
@@ -99,6 +100,7 @@ export function DjSetsPlayer() {
   // what lets SoundCloud start playing in the browser instead of showing the
   // "Play on SoundCloud / Listen in browser" interstitial.
   const playSoundCloud = () => {
+    const playbackAttempt = ++scPlaybackAttemptRef.current;
     const widget = scWidgetRef.current;
     if (widget) {
       widget.play();
@@ -108,6 +110,7 @@ export function DjSetsPlayer() {
       .then(() => {
         // The iframe mounts right after this tap handler sets state, so retry briefly.
         const tryInit = (attempts: number) => {
+          if (playbackAttempt !== scPlaybackAttemptRef.current) return;
           const iframe = scIframeRef.current;
           if (iframe && window.SC) {
             scWidgetRef.current = window.SC.Widget(iframe);
@@ -121,6 +124,15 @@ export function DjSetsPlayer() {
       .catch((err) => console.error("SoundCloud widget init failed:", err));
   };
 
+  const stop = () => {
+    scPlaybackAttemptRef.current += 1;
+    audioRef.current?.pause();
+    scWidgetRef.current?.pause();
+    scWidgetRef.current = null;
+    setPlaying(false);
+    setMenuOpen(false);
+  };
+
   const random = (exclude?: number | null) => {
     if (tracks.length <= 1) return 0;
     let i = Math.floor(Math.random() * tracks.length);
@@ -131,6 +143,9 @@ export function DjSetsPlayer() {
   const start = (i: number) => {
     const t = tracks[i];
     if (!t) return;
+    scPlaybackAttemptRef.current += 1;
+    scWidgetRef.current?.pause();
+    scWidgetRef.current = null;
     if (isAudioFile(t.url)) playDirect(t.url);
     else audioRef.current?.pause();
     setIndex(i);
@@ -141,20 +156,16 @@ export function DjSetsPlayer() {
 
   const toggle = () => {
     if (!track) return;
+    if (playing) {
+      stop();
+      return;
+    }
     if (isAudioFile(track.url)) {
-      if (playing) {
-        audioRef.current?.pause();
-        setPlaying(false);
-      } else playDirect(track.url);
+      playDirect(track.url);
     } else if (isSoundCloud(track.url)) {
-      if (playing) {
-        scWidgetRef.current?.pause();
-        setPlaying(false);
-      } else {
-        playSoundCloud();
-        setPlaying(true);
-      }
-    } else setPlaying((p) => !p);
+      playSoundCloud();
+      setPlaying(true);
+    } else setPlaying(true);
   };
 
   if (!tracks.length) return null;
