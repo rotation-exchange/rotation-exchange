@@ -24,6 +24,7 @@ function embedUrl(url: string): string | null {
 const isAudioFile = (url: string) => /\.(mp3|m4a|ogg|wav|aac)(\?|$)/i.test(url);
 const isSoundCloud = (url: string) => /soundcloud\.com/.test(url);
 const isPlayable = (url: string) => /^https?:\/\//.test(url) && (isAudioFile(url) || !!embedUrl(url));
+const mobilePlaybackHint = 'No sound on phone? Tap "Listen in browser".';
 
 // SoundCloud Widget API lets us call play() from our own button's tap handler,
 // which counts as a user gesture and skips the mobile "Listen in browser" screen.
@@ -210,7 +211,7 @@ export function DjSetsPlayer() {
       {embed && track && playing && (
         <div className={`w-[min(20rem,calc(100vw-2rem))] overflow-hidden rounded-lg border border-border/70 bg-background/90 shadow-lg backdrop-blur-md`}>
           <p className="px-3 pt-2 text-xs text-muted-foreground">
-            No sound on phone? Tap "Listen in browser".
+            {mobilePlaybackHint}
           </p>
           <iframe
             key={track.url}
