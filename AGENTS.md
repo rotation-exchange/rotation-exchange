@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - The selected Day/Night presentation is managed by the root `ViewModeProvider` so every route retains the chosen theme.
+- GitHub Pages: static SPA build via GITHUB_PAGES=true env (Lovable hosting stays SSR); 404.html = SPA shell for deep links.
