@@ -24,8 +24,7 @@ jobs:
       - name: Build static SPA
         env:
           GITHUB_PAGES: "true"
-          # Project site lives at /<repo>/; set BASE_PATH to "/" for a custom domain.
-          BASE_PATH: /${{ github.event.repository.name }}/
+          BASE_PATH: "/"
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
           VITE_SUPABASE_PROJECT_ID: ${{ secrets.VITE_SUPABASE_PROJECT_ID }}
@@ -38,6 +37,11 @@ jobs:
           cp "$SHELL_FILE" "$OUT/index.html"
           cp "$SHELL_FILE" "$OUT/404.html"
           touch "$OUT/.nojekyll"
+          if [ -f "CNAME" ]; then
+            cp CNAME "$OUT/CNAME"
+          elif [ -f "public/CNAME" ]; then
+            cp public/CNAME "$OUT/CNAME"
+          fi
           echo "OUT=$OUT" >> "$GITHUB_ENV"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
