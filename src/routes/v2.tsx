@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { siteContent } from "@/data/siteContent";
-import nightLogo from "@/assets/rotation-mark.png.asset.json";
+import nightLogo from "@/assets/rotation-mark.png";
 
 export const Route = createFileRoute("/v2")({
   head: () => ({
@@ -47,7 +47,7 @@ function NightView() {
             <span className="night-tape right-2 top-2 z-10 rotate-[-12deg]" aria-hidden />
             <div className="relative flex aspect-square w-full items-center justify-center p-4 md:h-full md:aspect-auto md:p-6">
               <img
-                src={nightLogo.url}
+                src={nightLogo}
                 alt={siteContent.images.nightLogoAlt}
                 width={816}
                 height={816}

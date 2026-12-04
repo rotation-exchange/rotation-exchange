@@ -65,7 +65,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             Try again
           </button>
           <a
-            href="/"
+            href={import.meta.env.BASE_URL}
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
             Go home
@@ -98,14 +98,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:site", content: "@Lovable" },
       { name: "twitter:title", content: "Rotation — connecting local music scenes" },
       { name: "twitter:description", content: "Every Rotation begins in your own city. Invite a guest. Share your scene. Discover another." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/aa6d902b-6d26-4cc4-93d8-82f5d230e145/id-preview-861944a1--bf3f3734-154a-46ec-8ca0-0b5c2121b9a8.lovable.app-1785420441057.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/aa6d902b-6d26-4cc4-93d8-82f5d230e145/id-preview-861944a1--bf3f3734-154a-46ec-8ca0-0b5c2121b9a8.lovable.app-1785420441057.png" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "icon", href: `${import.meta.env.BASE_URL}favicon.ico` },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

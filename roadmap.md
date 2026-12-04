@@ -10,3 +10,6 @@
 - [x] Enlarge the DJ profile selector arrow for mobile.
 - [x] Keep the selected Day/Night View across all subpages.
 - [x] Show a stop icon instead of pause while the DJ sets player is active.
+- [x] Store every graphic used by the site in the repository.
+- [x] Make image, CSS background and public asset URLs respect the configured base path.
+- [x] Verify the static site at `/rotation-exchange/` and `/`.

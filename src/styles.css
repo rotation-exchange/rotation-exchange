@@ -161,7 +161,7 @@
     position: fixed;
     inset: 0;
     z-index: -2;
-    background-image: url("/__l5e/assets-v1/e8f01dfe-850f-4d2a-b236-a5a135876900/rotation-pattern.jpg");
+    background-image: url("./assets/rotation-pattern.jpg");
     background-size: cover;
     background-position: center;
     opacity: 0.22;

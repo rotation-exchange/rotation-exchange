@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import logo from "@/assets/rotation-logo.png";
-import nightLogo from "@/assets/rotation-mark.png.asset.json";
+import nightLogo from "@/assets/rotation-mark.png";
 import { useAuth } from "@/hooks/useAuth";
 import { receivedInvitationsQueryOptions } from "@/lib/invitations";
 import { supabase } from "@/integrations/supabase/client";
@@ -28,7 +28,7 @@ export function SiteHeader({ variant: requestedVariant }: { variant?: "day" | "n
     <header className="border-b border-border">
       <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 px-4 py-4 sm:flex sm:justify-between sm:px-6 sm:py-5">
         <Link to={variant === "night" ? "/v2" : "/"} className="flex min-w-0 items-center gap-2 sm:gap-3">
-          <img src={variant === "night" ? nightLogo.url : logo} alt={siteContent.brand.logoAlt} width={40} height={40} className="h-8 w-8 shrink-0 sm:h-10 sm:w-10" />
+          <img src={variant === "night" ? nightLogo : logo} alt={siteContent.brand.logoAlt} width={40} height={40} className="h-8 w-8 shrink-0 sm:h-10 sm:w-10" />
           <span className={variant === "night" ? "truncate font-display text-lg font-bold uppercase text-primary sm:text-xl" : "truncate font-display text-lg font-bold sm:text-xl"}>{siteContent.brand.name}</span>
         </Link>
         <nav className="label-mono col-span-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-muted-foreground sm:col-span-1 sm:gap-x-6 sm:text-xs">
